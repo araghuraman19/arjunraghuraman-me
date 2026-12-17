@@ -71,6 +71,8 @@ description: 26 publications and 29 granted patent families (115 individual gran
 
 ---
 
+<a id="patents"></a>
+
 ## Granted Patents: 29 families (115 individual grants)
 
 *Grants issued worldwide; selected grants listed below.*

@@ -68,6 +68,8 @@
 
 ---
 
+<a id="patents"></a>
+
 ## Granted Patents: 29 families (115 individual grants)
 
 *Grants issued worldwide; selected grants listed below.*
