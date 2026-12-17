@@ -43,7 +43,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 - **Music** — content ready: Spotify links + short "what I'm doing now" text (practice, listening)
 - **About / Now** — bio, current role, current focus
 - **Community / Affiliations** — light-touch mentions, not hard sells: BIP Forum (ACS PMSE), The Lens, Varinia's agentic workflow course
-- **Publications & Patents** — recommended addition given 78 patents / 26 publications. Not yet committed as a live site section, but `content/publications_patents/` already exists on disk as the destination folder for PLSA's Mode 3 (granted-patents refresh) output, once that mode is live on PLSA's side (still untested there).
+- **Publications & Patents** — recommended addition given 29 granted patent families (115 individual grants) / 26 publications. Live at `/publications`. `content/publications_patents/` holds the granted-patents register and receives PLSA's Mode 3 (granted-patents refresh) output; first run consumed 2026-12-17.
 
 ## Content Status
 | Content | Status |
@@ -57,7 +57,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 | Protein Folding & Design | No original content — reference Robert's blog + commentary |
 | Agentic Workflows | Not ready — excluded from launch |
 | BIP / Lens / Varinia's course blurbs | Not started |
-| Publications & Patents | Recommended, not yet committed as a live section — `content/publications_patents/` already exists as PLSA Mode 3's future destination (Mode 3 still untested on PLSA's side) |
+| Publications & Patents | Live — patents updated 2026-12-17 from PLSA Mode 3's first refresh; counts tracked in `content/publications_patents/granted_patents_register.md` |
 
 ## Decisions (confirmed)
 - Static site generator: Astro
@@ -65,6 +65,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 - Nav treatment for unfinished sections: fully hidden project-wide (no "coming soon" indicators anywhere), consistent with the protein-folding decision above
 - Default theme: dark (decided 2026-10-31). `BaseLayout.astro` renders `data-theme="dark"` server-side and the base `:root` tokens in `global.css` are the dark ones; light is opt-in via the sun/moon toggle and persists in `localStorage`. The OS `prefers-color-scheme` setting is ignored.
 - Chart exports: every `Figure` needs `<name>.png` (light) plus `<name>-dark.png` (dark: background #18191b, text #ece9e3, muted #9a988f, grid #2a2b2f).
+- Patent counts (decided 2026-12-17): only two counts, both on a grants-issued basis (not legal status): granted patent families (one per international application) and individual grants, shown as "29 families (115 individual grants)". Source of truth: `content/publications_patents/granted_patents_register.md` + `granted_patents.csv`; the old "78" figure is superseded.
 - Profile photo: duotone treatment (mapped to the site's own charcoal/near-white palette), chosen over sepia and black & white options
 
 ## Cross-Agent Awareness (standing behavior)

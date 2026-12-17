@@ -49,7 +49,7 @@ arjun-me-project/
 | Kinetics & PK: pharmacokinetics content | Not started |
 | Protein Folding & Design | Robert's blog plus my own commentary (no "coming soon") |
 | Community blurbs (BIP Forum, The Lens, Varinia's course) | Not started |
-| Publications & Patents | Recommended; not yet committed as a live section. `content/publications_patents/` already exists as the destination folder for PLSA's Mode 3 (granted-patents refresh) output once that mode is live (still untested on PLSA's side) |
+| Publications & Patents | Live. Patent counts (29 families, 115 individual grants, grants-issued basis) tracked in `content/publications_patents/granted_patents_register.md` + `granted_patents.csv`; PLSA Mode 3 refreshes land in the same folder (first run 2026-12-17) |
 | Agentic Workflows | Excluded from launch until PLSA or JSA is presentable |
 
 Unfinished sections are hidden entirely, with no "coming soon" indicators anywhere.
@@ -80,6 +80,8 @@ This is a snapshot comparison made when a session runs, not a live sync. JSA's o
 
 One line per meaningful change. Mirror each entry in the hub README's changelog.
 
+- 2026-12-17: Patent counts settled on two numbers, both grants issued (not legal status): 29 granted patent families (one per international application) and 115 individual grants, re-verified office by office on PatSnap (CJK-script name queries needed for CN/JP/KR). New register `content/publications_patents/granted_patents.csv` (one row per grant, `on_site` flag) + `granted_patents_register.md` (basis, counts, verification, update steps). Site heading now "Granted Patents: 29 families (115 individual grants)"; the old "78" is superseded.
+- 2026-12-17: Publications & Patents updated from PLSA Mode 3's first granted-patents refresh (`content/publications_patents/granted_patents_refresh_2026-12-17.md`), re-verified against PatSnap bibliography/family/claims data: added EP4453065B1, EP4581041B1, US12624146B2 (2026) and US10435502B2 (2019); corrected the family labels on TWI863009B, the three Singapore polyol grants and US11186683B2; heading now "Selected Granted Patents (29)" (the list counts documents, not families). Same edits in the content copy and the site page.
 - 2026-11-01: Arrhenius article: corrected the A–Ea estimate correlation to ρ = +0.99986 (−0.99986 is the cosine between the sensitivity columns); "in one line" → "in a couple of lines". Fig. 1 now has a stacked export (`Fig1_sensitivity_columns-stacked.png`) that `Figure` swaps in on phones via a new `narrowSrc` prop, so its panel labels stay readable.
 - 2026-11-01: Publications & Patents links use a new `--color-link` token (Wolfram StandardBlue #6699ff in dark; same hue at 73% brightness, #4a70ba, in light for 4.5:1). α-pinene plots re-exported from `alpha_pinene_analysis.wl` at one width (640 pt), 13 pt labels, shared padding and legends below, so labels match on the page; dark exports now use the site's text/frame colors. Arrhenius article ends with a "Get in touch" line for the notebook.
 - 2026-11-01: Publications & Patents: every publication title links to its DOI (checked against Crossref) and every patent number links to Google Patents (Singapore grants link to the `…A` publication, which is the one Google indexes); section headings use the accent green. Links were added to both `content/publications_patents/publications-patents.md` and the site copy.
