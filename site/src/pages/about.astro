@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import Figure from "../components/Figure.astro";
 
 const entry = await getEntry("pages", "about");
 const { Content } = await render(entry);
@@ -9,6 +10,24 @@ const { Content } = await render(entry);
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <article class="prose">
     <h1>{entry.data.title}</h1>
+    <div class="expertise">
+      <Figure
+        src="/images/about/expertise_venn.png"
+        alt="Diagram: three overlapping circles, Catalysis & Macromolecules, Reaction Kinetics & Transport, and Process Chemistry & Scale-up, meet at a shared center labeled Mathematical Modeling and Statistics. They sit inside a frame labeled Industrial Technology Platform Leadership, making technologies viable and commercial, beneath a header reading Trained in Pharmaceutical Sciences: PhD in medicinal chemistry and a drug-design postdoc."
+      />
+    </div>
     <Content />
   </article>
 </BaseLayout>
+
+<style>
+  /* the graphic is tall: cap its width and drop the Figure border (it has its own frame) */
+  .expertise {
+    max-width: 520px;
+    margin: 0 auto;
+  }
+
+  .expertise :global(.figure__img img) {
+    border: none;
+  }
+</style>
