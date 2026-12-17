@@ -21,9 +21,11 @@ const { Content } = await render(entry);
 </BaseLayout>
 
 <style>
-  /* the graphic is tall: cap its width and drop the Figure border (it has its own frame) */
+  /* Fill the text column, but cap the width by the window height so the
+     whole (tall, ~1.19:1) graphic fits on screen; drop the Figure border
+     (the graphic has its own frame). */
   .expertise {
-    max-width: 520px;
+    max-width: min(100%, 72vh);
     margin: 0 auto;
   }
 
