@@ -7,8 +7,14 @@
    Writes expertise_venn.png (light) or expertise_venn-dark.png (dark) into outDir
    (default: this script's folder).
    Options (any order, after outDir):
-     frame    leadership drawn as a frame enclosing the three disciplines (default)
-     four     leadership drawn as a fourth, equal circle
+     frame    tall layout: leadership frame with its label under the circles (default;
+              used on phones)
+     wide     landscape layout for desktop: leadership label and caption to the right
+              of the circles; writes expertise_venn_wide.png / expertise_venn_wide-dark.png
+     four     leadership drawn as a fourth, equal circle (alternative, not used on the site)
+     layers   also export the frame/wide layout as separate transparent layers for the
+              site's animation, into outDir/venn/: <wide|tall>-<light|dark>-<base|c1|c2|c3|core>.png
+              (c1 teal, c2 blue, c3 orange; all share one canvas so they stack exactly)
      details  add one line of specifics under each discipline
 
    Style: Quantitative Minimalism -- thin lines, flat translucent fills, no
@@ -18,7 +24,8 @@ args = If[ListQ[$ScriptCommandLine], Rest[$ScriptCommandLine], {}];
 theme = If[Length[args] >= 1, args[[1]], "light"];
 outDir = If[Length[args] >= 2, args[[2]], DirectoryName[$InputFileName]];
 opts = Drop[args, UpTo[2]];
-layout = If[MemberQ[opts, "four"], "four", "frame"];
+layout = Which[MemberQ[opts, "four"], "four", MemberQ[opts, "wide"], "wide", True, "frame"];
+exportLayers = MemberQ[opts, "layers"];
 showDetails = MemberQ[opts, "details"];
 dark = theme === "dark";
 suffix = If[dark, "-dark", ""];
@@ -63,7 +70,9 @@ coreGraphics[cs_, r_] := {
      Alignment -> Center, Spacings -> 1.5], {0, -0.01}]};
 
 leadTitle = "Industrial Technology Platform Leadership";
-leadSub = "making technologies viable and commercial";
+leadCaption = "I enjoy working across these intersections to make technologies viable and commercial.";
+(* desktop only; on phones the page shows this as HTML text under the tall figure *)
+storyLines = "Biomacromolecules and catalysis began\nwith my PhD and postdoc. Synthetic\nmacromolecules, kinetics and scale" <> hy <> "up\ncame with industry. Along the way, I\ncame to see mathematical modeling and\nstatistics as the core, and they matter\neven more in the age of AI.";
 
 discNames = {
    {"Catalysis &\nMacromolecules", "Lewis" <> hy <> "acid catalysis\npolyether polyols", teal},
@@ -82,16 +91,49 @@ Switch[layout,
  lobe[i_] := lobePos[[i]];
  xHalf = dd/2 + r + 0.16;
  yTopC = centers[[1, 2]] + r; yBotC = centers[[3, 2]] - r;
- frameTop = yTopC + 0.14; frameBot = yBotC - 0.50;
- body = {
-   MapThread[disc[#1, r, #2] &, {centers, discNames[[All, 3]]}],
-   coreGraphics[centers, r],
-   MapIndexed[label[lobe[First[#2]], #1[[1]], #1[[2]], #1[[3]]] &, discNames],
-   (* the frame: everything inside happens within industrial constraints *)
+ frameTop = yTopC + 0.14; frameBot = yBotC - 0.68;
+ (* each circle's layer carries its own label (labels sit in lobes no other circle covers) *)
+ discLayers = Table[{disc[centers[[i]], r, discNames[[i, 3]]],
+    label[lobe[i], discNames[[i, 1]], discNames[[i, 2]], discNames[[i, 3]]]}, {i, 3}];
+ coreLayer = coreGraphics[centers, r];
+ (* the frame: everything inside happens within industrial constraints *)
+ frameLayer = {
    FaceForm[None], EdgeForm[Directive[inkMuted, AbsoluteThickness[1.2]]],
    Rectangle[{-xHalf, frameBot}, {xHalf, frameTop}, RoundingRadius -> 0.12],
-   Text[Style[leadTitle, ink, Bold, 17, FontFamily -> font], {0, frameBot + 0.32}],
-   Text[Style[leadSub, inkMuted, 14, FontFamily -> font], {0, frameBot + 0.13}]};
+   Text[Style[leadTitle, ink, Bold, 17, FontFamily -> font], {0, frameBot + 0.47}],
+   Text[Style["I enjoy working across these intersections\nto make technologies viable and commercial.",
+     inkMuted, 14, FontFamily -> font, TextAlignment -> Center, LineSpacing -> {1.15, 0}],
+    {0, frameBot + 0.21}]};
+ body = {discLayers, coreLayer, frameLayer};
+ xL = -xHalf; xR = xHalf; imgSize = 640; baseName = "expertise_venn"; layerTag = "tall";
+ yLine = frameTop + 0.10; yMin = frameBot - 0.03,
+
+ "wide",
+ (* landscape: same circles, leadership label and caption in a column to the right *)
+ dd = 1.12;
+ centers = {{-dd/2, dd/(2 Sqrt[3])}, {dd/2, dd/(2 Sqrt[3])}, {0, -dd/Sqrt[3]}};
+ lobePos = {{-1.02, 0.40}, {1.02, 0.40}, centers[[3]] + {0, -0.40}};
+ lobe[i_] := lobePos[[i]];
+ yTopC = centers[[1, 2]] + r; yBotC = centers[[3, 2]] - r;
+ xL = -(dd/2 + r + 0.20); xR = 4.15; xText = 1.95;
+ frameTop = yTopC + 0.18; frameBot = yBotC - 0.18;
+ discLayers = Table[{disc[centers[[i]], r, discNames[[i, 3]]],
+    Text[Style[discNames[[i, 1]], discNames[[i, 3]], Bold, 18, FontFamily -> font,
+      TextAlignment -> Center], lobe[i]]}, {i, 3}];
+ coreLayer = coreGraphics[centers, r];
+ frameLayer = {
+   FaceForm[None], EdgeForm[Directive[inkMuted, AbsoluteThickness[1.2]]],
+   Rectangle[{xL, frameBot}, {xR, frameTop}, RoundingRadius -> 0.12],
+   Text[Column[{
+      Style["Industrial Technology\nPlatform Leadership", ink, Bold, 20, FontFamily -> font,
+       TextAlignment -> Left, LineSpacing -> {1.1, 0}],
+      Style["I enjoy working across\nthese intersections to\nmake technologies\nviable and commercial.",
+       ink, 16, FontFamily -> font, TextAlignment -> Left, LineSpacing -> {1.25, 0}],
+      Style[storyLines, inkMuted, 13.5, FontFamily -> font, TextAlignment -> Left,
+       LineSpacing -> {1.3, 0}]},
+     Alignment -> Left, Spacings -> {0, {0, 1.1, 1.7}}], {xText, (frameTop + frameBot)/2 + 0.02}, {-1, 0}]};
+ body = {discLayers, coreLayer, frameLayer};
+ imgSize = 960; baseName = "expertise_venn_wide"; layerTag = "wide";
  yLine = frameTop + 0.10; yMin = frameBot - 0.03,
 
  "four",
@@ -107,21 +149,36 @@ Switch[layout,
    MapIndexed[label[lobe[First[#2]], #1[[1]], #1[[2]], #1[[3]]] &, names4],
    Text[Style["within industrial constraints", inkMuted, 13, FontFamily -> font],
     lobe[4] + {0, -0.36}]};
+ xL = -xHalf; xR = xHalf; imgSize = 640; baseName = "expertise_venn";
  yLine = a + r + 0.10; yMin = -a - r - 0.04
  ];
 
 (* ---- pharma training: header above everything ---- *)
 header = {
-   Text[Style["Trained in Pharmaceutical Sciences", ink, Bold, 17, FontFamily -> font], {0, yLine + 0.36}],
+   Text[Style["Trained in Pharmaceutical Sciences", ink, Bold, 17, FontFamily -> font], {(xL + xR)/2, yLine + 0.36}],
    Text[Style["PhD, medicinal chemistry" <> dot <> "drug" <> hy <> "design postdoc",
-     inkMuted, 15, FontFamily -> font], {0, yLine + 0.19}],
+     inkMuted, 15, FontFamily -> font], {(xL + xR)/2, yLine + 0.19}],
    inkMuted, AbsoluteThickness[1.],
-   Line[{{-xHalf, yLine}, {xHalf, yLine}}]};
+   Line[{{xL, yLine}, {xR, yLine}}]};
 
 g = Graphics[{body, header},
-   PlotRange -> {{-xHalf - 0.05, xHalf + 0.05}, {yMin, yLine + 0.47}},
-   ImageSize -> 640, Background -> None, ImagePadding -> 4];
+   PlotRange -> {{xL - 0.05, xR + 0.05}, {yMin, yLine + 0.47}},
+   ImageSize -> imgSize, Background -> None, ImagePadding -> 4];
 
-file = FileNameJoin[{outDir, "expertise_venn" <> suffix <> ".png"}];
+file = FileNameJoin[{outDir, baseName <> suffix <> ".png"}];
 Export[file, g, ImageResolution -> 200, Background -> None];
+
+(* animation layers: same PlotRange/ImageSize as g, so they stack pixel for pixel *)
+If[exportLayers && layout =!= "four",
+  layerDir = FileNameJoin[{outDir, "venn"}];
+  If[! DirectoryQ[layerDir], CreateDirectory[layerDir]];
+  layerParts = <|"base" -> {frameLayer, header}, "c1" -> discLayers[[1]],
+    "c2" -> discLayers[[2]], "c3" -> discLayers[[3]], "core" -> coreLayer|>;
+  KeyValueMap[
+   Export[FileNameJoin[{layerDir,
+       layerTag <> "-" <> If[dark, "dark", "light"] <> "-" <> #1 <> ".png"}],
+     Graphics[#2, PlotRange -> {{xL - 0.05, xR + 0.05}, {yMin, yLine + 0.47}},
+      ImageSize -> imgSize, Background -> None, ImagePadding -> 4],
+     ImageResolution -> 200, Background -> None] &, layerParts];
+  Print["  layers -> ", layerDir]];
 Print["Exported ", theme, " (", layout, If[showDetails, ", details", ""], ") -> ", file];

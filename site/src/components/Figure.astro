@@ -6,14 +6,15 @@ interface Props {
   /** Optional stacked/narrow export (with its own `-dark` sibling), swapped in
       below 640px so multi-panel figures stay legible on phones. */
   narrowSrc?: string;
+  /** Media query for swapping in narrowSrc (default: phones, 640px and below). */
+  narrowMedia?: string;
 }
 
-const { src, alt, caption, narrowSrc } = Astro.props;
+const { src, alt, caption, narrowSrc, narrowMedia = "(max-width: 640px)" } = Astro.props;
 // Convention: chart exports (e.g. Wolfram plots) ship as a light-mode PNG at
 // `src` plus a dark-mode sibling with a `-dark` suffix before the extension.
 const toDark = (path: string) => path.replace(/(\.[^./]+)$/, "-dark$1");
 const darkSrc = toDark(src);
-const narrowMedia = "(max-width: 640px)";
 ---
 
 <figure class="figure">

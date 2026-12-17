@@ -5,9 +5,7 @@ description: Principal Research Scientist with 15 years in industry, leading tec
 
 I'm a Principal Research Scientist with 15 years in industry, leading technology platforms from early research through commercialization.
 
-My training is in pharmaceutical sciences: a PhD in medicinal chemistry at Virginia Commonwealth University, then a postdoc in peptidomimetic design at Texas A&M. That training still shapes how I work: start from a hypothesis, and move freely between molecular detail and the larger question underneath it.
-
-The thread through this site is mathematical modeling and statistics applied to real experimental problems. I like to write hypotheses as equations, then use data to estimate the system's true constants and carry them from the lab to the plant. Wolfram Language is my main tool for this work.
+My PhD (Virginia Commonwealth University) and postdoc (Texas A&M) taught me to start from a hypothesis. I like to write hypotheses as equations, then use data to estimate the system's true constants and carry them from the lab to the plant. [Wolfram Language](https://www.wolfram.com/) is my main tool for this work.
 
 For a full list of papers and patents, see [Publications & Patents](/publications).
 

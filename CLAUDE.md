@@ -95,5 +95,6 @@ job-search-agent's output only changes when Arjun manually triggers it
 when Arjun is actually working in this session.
 
 ## Working Notes
+- About-page expertise diagram: `site/src/components/ExpertiseVenn.astro` stacks layer PNGs from `site/public/images/about/venn/`. Source script: `content/about/expertise_venn.wl`. Regenerate with `wolframscript -file content/about/expertise_venn.wl light|dark site/public/images/about [wide] layers` (run for light and dark, with and without `wide`).
 - Raw material lives in `content/`, organized by interest area, separate from the actual site codebase in `site/`.
 - When drafting page copy from notebooks/notes, keep the stats/Wolfram throughline explicit even on non-stats pages (e.g., note where Wolfram Language was used in the SDL or reaction engineering work).

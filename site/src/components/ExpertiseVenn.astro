@@ -1,0 +1,200 @@
+---
+/**
+ * About-page expertise diagram, animated.
+ *
+ * Layers are exported by content/about/expertise_venn.wl with the `layers` option
+ * into /images/about/venn/<wide|tall>-<light|dark>-<base|c1|c2|c3|core>.png. They
+ * share one canvas, so stacking them reproduces the full figure exactly.
+ *
+ * Desktop (> 900px) uses the wide layout, which has the story text inside the image;
+ * narrower screens use the tall layout and show the story as HTML under the figure.
+ * On desktop the HTML story stays in the page, visually hidden, for screen readers.
+ *
+ * Animation (once, when the figure scrolls into view): the frame and text are there
+ * from the start; Catalysis & Macromolecules and Process Chemistry & Scale-up fade
+ * in, then Reaction Kinetics & Transport arrives as the bridge between them and
+ * pulses once, then the Mathematical Modeling / Statistics core settles in.
+ * Without JavaScript, or with reduced motion, the full figure simply shows.
+ */
+interface Props {
+  alt: string;
+  story: string;
+}
+const { alt, story } = Astro.props;
+
+const dir = "/images/about/venn";
+const layers = ["base", "c1", "c2", "c3", "core"] as const;
+const vars = (layer: string) =>
+  [
+    `--wd:url(${dir}/wide-dark-${layer}.png)`,
+    `--wl:url(${dir}/wide-light-${layer}.png)`,
+    `--td:url(${dir}/tall-dark-${layer}.png)`,
+    `--tl:url(${dir}/tall-light-${layer}.png)`,
+  ].join(";");
+---
+
+<figure class="venn" data-venn>
+  <div class="venn__stage" role="img" aria-label={alt}>
+    {layers.map((layer) => (
+      <div class={`venn__layer venn__layer--${layer}`} style={vars(layer)} aria-hidden="true" />
+    ))}
+  </div>
+  <p class="venn__story">{story}</p>
+</figure>
+
+<script is:inline>
+  (function () {
+    var figs = document.querySelectorAll("[data-venn]");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce || !("IntersectionObserver" in window)) return;
+    figs.forEach(function (fig) {
+      fig.classList.add("venn--armed");
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              fig.classList.add("venn--play");
+              io.disconnect();
+            }
+          });
+        },
+        { threshold: 0.35 }
+      );
+      io.observe(fig);
+    });
+  })();
+</script>
+
+<style>
+  .venn {
+    margin: var(--space-3) 0;
+  }
+
+  /* Canvas geometry (percent of the exported image) for the animation's
+     transform origins: the blue circle's center and the shared core. */
+  .venn__stage {
+    position: relative;
+    aspect-ratio: 2667 / 1752;
+    --blue-x: 40.6%;
+    --blue-y: 44.5%;
+    --core-x: 31.5%;
+    --core-y: 52.8%;
+  }
+
+  .venn__layer {
+    position: absolute;
+    inset: 0;
+    background-repeat: no-repeat;
+    background-size: 100% 100%;
+    background-image: var(--wd);
+  }
+
+  :root[data-theme="light"] .venn__layer {
+    background-image: var(--wl);
+  }
+
+  .venn__story {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  @media (max-width: 900px) {
+    .venn__stage {
+      aspect-ratio: 1778 / 2200;
+      --blue-x: 65.8%;
+      --blue-y: 38.9%;
+      --core-x: 50%;
+      --core-y: 46.3%;
+    }
+
+    .venn__layer {
+      background-image: var(--td);
+    }
+
+    :root[data-theme="light"] .venn__layer {
+      background-image: var(--tl);
+    }
+
+    .venn__story {
+      position: static;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+      white-space: normal;
+      margin-top: var(--space-2);
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+    }
+  }
+
+  /* ---- animation ---- */
+  .venn--armed .venn__layer--c1,
+  .venn--armed .venn__layer--c2,
+  .venn--armed .venn__layer--c3,
+  .venn--armed .venn__layer--core {
+    opacity: 0;
+  }
+
+  .venn--play .venn__layer--c1 {
+    animation: venn-in 0.8s ease-out 0.1s both;
+  }
+
+  .venn--play .venn__layer--c3 {
+    animation: venn-in 0.8s ease-out 0.6s both;
+  }
+
+  .venn--play .venn__layer--c2 {
+    transform-origin: var(--blue-x) var(--blue-y);
+    animation: venn-bridge 1.6s ease-in-out 1.2s both;
+  }
+
+  .venn--play .venn__layer--core {
+    transform-origin: var(--core-x) var(--core-y);
+    animation: venn-core 0.9s ease-out 2.4s both;
+  }
+
+  @keyframes venn-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  /* arrives between the other two, then one gentle pulse */
+  @keyframes venn-bridge {
+    0% {
+      opacity: 0;
+      transform: scale(0.96);
+    }
+    45% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    70% {
+      opacity: 1;
+      transform: scale(1.025);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes venn-core {
+    from {
+      opacity: 0;
+      transform: scale(0.85);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+</style>

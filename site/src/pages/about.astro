@@ -1,7 +1,7 @@
 ---
 import { getEntry, render } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
-import Figure from "../components/Figure.astro";
+import ExpertiseVenn from "../components/ExpertiseVenn.astro";
 
 const entry = await getEntry("pages", "about");
 const { Content } = await render(entry);
@@ -11,9 +11,9 @@ const { Content } = await render(entry);
   <article class="prose">
     <h1>{entry.data.title}</h1>
     <div class="expertise">
-      <Figure
-        src="/images/about/expertise_venn.png"
-        alt="Diagram: three overlapping circles, Catalysis & Macromolecules, Reaction Kinetics & Transport, and Process Chemistry & Scale-up, meet at a shared center labeled Mathematical Modeling and Statistics. They sit inside a frame labeled Industrial Technology Platform Leadership, making technologies viable and commercial, beneath a header reading Trained in Pharmaceutical Sciences: PhD in medicinal chemistry and a drug-design postdoc."
+      <ExpertiseVenn
+        alt="Diagram: three overlapping circles, Catalysis & Macromolecules, Reaction Kinetics & Transport, and Process Chemistry & Scale-up, meet at a shared center labeled Mathematical Modeling and Statistics. They sit inside a frame labeled Industrial Technology Platform Leadership, with the caption: I enjoy working across these intersections to make technologies viable and commercial. All of this sits beneath a header reading Trained in Pharmaceutical Sciences: PhD in medicinal chemistry and a drug-design postdoc."
+        story="Biomacromolecules and catalysis began with my PhD and postdoc. Synthetic macromolecules, kinetics and scale-up came with industry. Along the way, I came to see mathematical modeling and statistics as the core, and they matter even more in the age of AI."
       />
     </div>
     <Content />
@@ -21,15 +21,26 @@ const { Content } = await render(entry);
 </BaseLayout>
 
 <style>
-  /* Fill the text column, but cap the width by the window height so the
-     whole (tall, ~1.19:1) graphic fits on screen; drop the Figure border
-     (the graphic has its own frame). */
+  /* Desktop (> 900px) shows the landscape layout and lets it extend past
+     the text column, to the page wrapper's full width. Narrower screens get the
+     tall export, filling the column but capped by window height so it fits.
+     */
   .expertise {
     max-width: min(100%, 72vh);
     margin: 0 auto;
   }
 
-  .expertise :global(.figure__img img) {
-    border: none;
+  @media (min-width: 901px) {
+    /* the text column is left-aligned in the page wrapper, so the figure starts
+       where the text starts and runs to the wrapper's right edge */
+    .expertise {
+      max-width: none;
+      width: min(
+        calc(var(--wide-width) - 2 * var(--space-3)),
+        calc(100vw - 2 * var(--space-3))
+      );
+      margin: 0;
+    }
   }
+
 </style>
