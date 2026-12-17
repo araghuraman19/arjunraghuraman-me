@@ -33,7 +33,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
      - Paper — placeholder until ready
   3. Kinetics & PK (`/kinetics`)
      - Live 2026-10-31 with its first article, Arrhenius reparameterization (`site/src/content/kinetics/`, raw material in `content/kinetics/`).
-     - Framing: one toolkit (nonlinear least squares, Jacobians, parameter identifiability, experimental design) across reaction kinetics and PK/PD models. No pharmacokinetics content yet; don't announce it as coming.
+     - Framing: one toolkit (nonlinear least squares, Jacobians, parameter identifiability, experimental design) across reaction kinetics and PK/PD models. No pharmacokinetics content yet. Since 2026-12-17 the Home page lists Pharmacokinetics under "Emerging Interest Areas" as plain text with no link; add the link (to `/kinetics` or a PK page) once a PK project is finished. Don't announce PK as "coming soon" anywhere.
      - Kept deliberately simple for now (decided 2026-10-31); reorganize into a broader section with subsections later, as new work unfolds.
      - The α-pinene case study stays under Statistics (decided 2026-10-31); it and the Arrhenius article cross-link via "Related" lines.
   4. Protein Folding & Design

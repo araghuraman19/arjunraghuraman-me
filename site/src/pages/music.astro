@@ -50,6 +50,16 @@ const artists = [
       <h1>{entry.data.title}</h1>
     </div>
 
+    <figure class="music-update">
+      <img
+        src="/images/music/tony-levin-signed-bass.webp"
+        width="1600"
+        height="960"
+        alt="Sunburst Music Man StingRay bass with a maple neck, signed by Tony Levin on the cream pickguard"
+      />
+      <figcaption class="label-mono">My Music Man StingRay, signed by Tony Levin, who plays one himself, on the 2026 BEAT tour with Adrian Belew, Steve Vai and Terry Bozzio.</figcaption>
+    </figure>
+
     <h2>Spotify</h2>
     {
       artists.map((artist) => (
@@ -106,6 +116,20 @@ const artists = [
 
   .music-page__header h1 {
     margin: 0;
+  }
+
+  .music-update {
+    margin: 0 0 var(--space-3);
+  }
+
+  .music-update img {
+    width: 100%;
+    height: auto;
+  }
+
+  .music-update figcaption {
+    margin-top: 0.5rem;
+    color: var(--color-text-muted);
   }
 
   .artist-block {

@@ -1,39 +1,43 @@
 ---
-import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import AxisRule from "../components/AxisRule.astro";
 
-const music = await getEntry("pages", "music");
-const publications = await getEntry("pages", "publications");
-const sdl = await getEntry("pages", "sdl-automation");
-
-const interestAreas = [
+// Mirrors the About-page figure: the center (modeling & statistics) and the
+// kinetics circle are the core; SDL and PK are emerging areas.
+const areaGroups = [
   {
-    title: "Statistics, Math & Wolfram",
-    href: "/statistics",
-    description:
-      "Statistics, math, and Wolfram Language — applied directly to experimental design and estimation problems.",
+    heading: "Core Interest Areas",
+    areas: [
+      {
+        title: "Mathematical Modeling & Statistics",
+        href: "/statistics",
+        description:
+          "Designing experiments and getting the most from the data they produce, worked in Wolfram Language.",
+      },
+      {
+        title: "Reaction Kinetics",
+        href: "/kinetics",
+        description:
+          "Rate constants from laboratory and reactor data: nonlinear least squares, maximum likelihood and identifiability.",
+      },
+    ],
   },
   {
-    title: "Kinetics & PK",
-    href: "/kinetics",
-    description:
-      "Nonlinear least squares, maximum-likelihood estimation, Jacobians, and identifiability, applied to reaction kinetics and pharmacokinetic models.",
-  },
-  {
-    title: "SDL & Automation",
-    href: "/sdl-automation",
-    description: sdl.data.description,
-  },
-  {
-    title: "Music",
-    href: "/music",
-    description: music.data.description,
-  },
-  {
-    title: "Publications & Patents",
-    href: "/publications",
-    description: publications.data.description,
+    heading: "Emerging Interest Areas",
+    areas: [
+      {
+        title: "Self-Driving Labs & Automation",
+        href: "/sdl-automation",
+        description:
+          "Closing the loop between experimental design and the instruments that run it, starting from a low-cost minimal build.",
+      },
+      {
+        title: "Pharmacokinetics",
+        // no link until there is PK content; add href: "/kinetics" (or a PK page) then
+        description:
+          "Carrying the same estimation methods back toward pharma: compartment models fitted to dose and concentration data.",
+      },
+    ],
   },
 ];
 ---
@@ -42,6 +46,9 @@ const interestAreas = [
   <section class="hero prose">
     <h1>Arjun Raghuraman</h1>
     <p class="label-mono">Scientist &amp; Musician</p>
+    <p class="hero__tagline">
+      Experimentation, sharpened by mathematical modeling and statistics, from molecules to the plant.
+    </p>
     <a href="/about">About me &rarr;</a>
   </section>
 
@@ -49,36 +56,47 @@ const interestAreas = [
     <AxisRule ticks={[0, 0.25, 0.5, 0.75, 1]} />
   </div>
 
-  <section class="interest-areas">
-    <h2>Interest Areas</h2>
-    <ul class="interest-list">
-      {
-        interestAreas.map((area) => (
-          <li>
-            <a class="interest-list__title" href={area.href}>
-              {area.title}
-            </a>
-            <p>{area.description}</p>
-          </li>
-        ))
-      }
-    </ul>
-  </section>
+  {
+    areaGroups.map((group) => (
+      <section class="interest-areas">
+        <h2>{group.heading}</h2>
+        <ul class="interest-list">
+          {group.areas.map((area) => (
+            <li>
+              {area.href ? (
+                <a class="interest-list__title" href={area.href}>
+                  {area.title}
+                </a>
+              ) : (
+                <span class="interest-list__title">{area.title}</span>
+              )}
+              <p>{area.description}</p>
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  }
 
-  <section class="now prose">
-    <h2>Now</h2>
-    <p>
-      Co-chairing the ACS PMSE Breakthrough in Polymers (BIP) Forum, heading
-      into the chair role in 2027, and preparing for an invited panel on
-      statistics from an industrial perspective at the AIChE Annual Meeting
-      this November. <a href="/about#now">More &rarr;</a>
-    </p>
+  <section class="interest-areas">
+    <h2>Music</h2>
+    <ul class="interest-list">
+      <li>
+        <a class="interest-list__title" href="/music">Bass Guitar in Fusion</a>
+        <p>A fusion project blending rock, blues and jazz, with releases and collaborator credits.</p>
+      </li>
+    </ul>
   </section>
 </BaseLayout>
 
 <style>
   .hero {
     margin-top: var(--space-2);
+  }
+
+  .hero__tagline {
+    font-size: 1.1rem;
+    margin-top: 0.25rem;
   }
 
   .axis-rule-wrap {
@@ -114,7 +132,4 @@ const interestAreas = [
     font-size: 0.95rem;
   }
 
-  .now {
-    margin-top: var(--space-4);
-  }
 </style>
