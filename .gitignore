@@ -2,3 +2,8 @@
 site/node_modules/
 site/dist/
 site/.astro/
+
+# Keep documents (CVs etc.) and stray photos at the repo root out of git
+*.docx
+/*.jpg
+/*.jpeg
