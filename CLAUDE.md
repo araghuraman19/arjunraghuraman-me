@@ -100,8 +100,9 @@ when Arjun is actually working in this session.
 
 ## Working Notes
 - Expertise diagram: `site/src/components/ExpertiseVenn.astro` stacks layer PNGs from `site/public/images/about/venn/`.
-  - About uses it animated, with a `story`.
-  - Publications passes `links` (`c1`, `c2`, `c3`, `core` → group anchors): the figure is static and the three circles and the center are clickable. A click in an overlap goes to the nearer circle center; the header and frame aren't clickable. The click regions use circle centers and radii hard-coded in the component (`geo`), measured from the layer PNGs; re-measure them whenever the diagram geometry changes. The overlay is mouse/touch only, so the page keeps the text link row for keyboard and screen-reader users.
+  - `links` (`c1`, `c2`, `c3`, `core`) are hrefs: `#group` on the same page, `/publications#group` from another page. With links, the three circles and the center are clickable; a click in an overlap goes to the nearer circle center; the header and frame aren't clickable. The `animate` prop defaults to animating only when there are no links.
+  - About: animated, with a `story`, and links to the matching Publications groups (no visible "clickable" hint; the closing line also links Publications). Publications: static, `#group` links, plus a text link row for keyboard and screen-reader users, since the overlay is mouse/touch only.
+  - The click regions use circle centers and radii hard-coded in the component (`geo`), measured from the layer PNGs; re-measure them whenever the diagram geometry changes.
   - Source script: `content/about/expertise_venn.wl`. Regenerate with `wolframscript -file content/about/expertise_venn.wl light|dark site/public/images/about [wide] layers` (run for light and dark, with and without `wide`).
 - Raw material lives in `content/`, organized by interest area, separate from the actual site codebase in `site/`.
 - When drafting page copy from notebooks/notes, keep the stats/Wolfram throughline explicit even on non-stats pages (e.g., note where Wolfram Language was used in the SDL or reaction engineering work).

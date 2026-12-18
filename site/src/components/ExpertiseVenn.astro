@@ -16,9 +16,11 @@
  * pulses once, then the Mathematical Modeling / Statistics core settles in.
  * Without JavaScript, or with reduced motion, the full figure simply shows.
  *
- * With `links` (Publications page), the figure is static and the three circles and
- * the shared center become clickable: a click in the center goes to links.core; a
- * click where two circles overlap goes to the circle whose center is nearer.
+ * With `links`, the three circles and the shared center become clickable. Each value
+ * is an href: "#group" on the Publications page, "/publications#group" from About.
+ * A click in the center goes to links.core; a click where two circles overlap goes
+ * to the circle whose center is nearer. The figure animates unless `animate` is
+ * false (default: animate only when there are no links).
  * Hovering outlines the region a click would open. The overlay is mouse/touch
  * only, so the page should also offer the same targets as ordinary links.
  */
@@ -26,8 +28,9 @@ interface Props {
   alt: string;
   story?: string;
   links?: { c1: string; c2: string; c3: string; core: string };
+  animate?: boolean;
 }
-const { alt, story, links } = Astro.props;
+const { alt, story, links, animate = !links } = Astro.props;
 
 /* Circle centers and radii in image pixels, measured from the exported layer
    PNGs (alpha bounding boxes of the c1/c2/c3 layers). Re-measure if the
@@ -61,7 +64,7 @@ const vars = (layer: string) =>
   ].join(";");
 ---
 
-<figure class:list={["venn", { "venn--nav": links }]} data-venn={links ? undefined : ""}>
+<figure class:list={["venn", { "venn--nav": links }]} data-venn={animate ? "" : undefined}>
   <div class="venn__stage" role="img" aria-label={alt}>
     {layers.map((layer) => (
       <div class={`venn__layer venn__layer--${layer}`} style={vars(layer)} aria-hidden="true" />
@@ -141,12 +144,17 @@ const vars = (layer: string) =>
       svg.addEventListener("click", function (ev) {
         var i = region(ev);
         if (i < 0) return;
+        var href = links[i];
+        if (href.charAt(0) !== "#") {
+          location.href = href; // another page (e.g. About -> Publications)
+          return;
+        }
         // same area again: the hash wouldn't change, so scroll there directly
-        if (location.hash === "#" + links[i]) {
-          var t = document.getElementById(links[i]);
+        if (location.hash === href) {
+          var t = document.getElementById(href.slice(1));
           if (t) t.scrollIntoView();
         } else {
-          location.hash = links[i];
+          location.hash = href;
         }
       });
     });
