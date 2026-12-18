@@ -113,11 +113,11 @@ No standalone papers in this area yet. Modeling features in the Reaction Kinetic
 - Two-layer proppant coating with a preformed isocyanurate outer layer — [US10703964B2](https://patents.google.com/patent/US10703964B2/en)
 - Proppant coating embedding heavy-metal-recovery crystals — [US10752830B2](https://patents.google.com/patent/US10752830B2/en)
 - Polyurethane-based proppant coating from an isocyanate/polyol-monol blend — [US10844280B2](https://patents.google.com/patent/US10844280B2/en)
+- Proppant coating with a metal-oxide sulfide-capture agent embedded in a polymer resin (Gulf Cooperation Council grant) — GC0010892A
 
 **2019**
 - Polyether-acetal polyols with high primary-hydroxyl content for polyurethanes — [US10435502B2](https://patents.google.com/patent/US10435502B2/en)
 
 **2018**
 - Sequential DMC/Lewis-acid dual-catalyst process for high-primary-hydroxyl polyols — [US9896542B2](https://patents.google.com/patent/US9896542B2/en)
-- Singapore grant, same invention as EP3063199B1 (mercury-free syntactic PU subsea insulation) — [SG11201603259WB](https://patents.google.com/patent/SG11201603259WA/en)
-- Mercury-free zinc-carboxylate catalyst for syntactic polyurethane subsea-pipeline insulation — [EP3063199B1](https://patents.google.com/patent/EP3063199B1/en)
+- Mercury-free zinc-carboxylate catalyst for syntactic polyurethane subsea-pipeline insulation (also granted in Singapore as [SG11201603259WB](https://patents.google.com/patent/SG11201603259WA/en)) — [EP3063199B1](https://patents.google.com/patent/EP3063199B1/en)

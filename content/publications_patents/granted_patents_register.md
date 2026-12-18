@@ -31,9 +31,9 @@ What counts as one grant:
 
 ## CSV columns
 
-`family` (1–29, oldest priority first) · `priority` (year-month) · `invention` · `office` · `office_name` · `grant_number` · `on_site` (`yes` if the website links this grant) · `google_patents` (URL by number pattern. Google often has no page for SG B, GC, MY or ID grants, so the site links SG grants to their `…A` page).
+`family` (1–29, oldest priority first) · `priority` (year-month) · `invention` · `office` · `office_name` · `grant_number` · `on_site` (`yes` if the website lists this grant) · `google_patents` (URL by number pattern. Google often has no page for SG B, GC, MY or ID grants, so the site links SG grants to their `…A` page).
 
-The website lists 29 grants covering 28 of the 29 families. The one family not listed is the sulfide-capture coating, granted only as GC0010892A.
+The website list has 29 entries, one for each family. Some entries also name a second grant from the same family.
 
 ## How the counts were verified
 
@@ -54,4 +54,5 @@ When a new PLSA Mode 3 refresh lands:
 
 1. Add or remove rows in the CSV.
 2. Update the counts in this file.
-3. Update the website count line in `site/src/content/pages/patents.md` and its `description`. Then update `content/publications_patents/publications-patents.md` (the content copy) and the figure in `CLAUDE.md`.
+3. Check that the number of list entries equals the number of families, and that every family number in the CSV appears exactly once.
+4. Update the website count line in `site/src/content/pages/patents.md` and its `description`. Then update `content/publications_patents/publications-patents.md` (the content copy) and the figure in `CLAUDE.md`.
