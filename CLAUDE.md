@@ -44,7 +44,8 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 - **About / Now** — bio, current role, current focus
 - **Community / Affiliations** — light-touch mentions, not hard sells: BIP Forum (ACS PMSE), The Lens, Varinia's agentic workflow course
 - **Publications** and **Patents** — separate pages since 2026-12-17, each with its own nav link.
-  - `/publications` (`site/src/content/pages/publications.md`): the 26 papers, each listed once, grouped by the About-diagram areas (Catalysis & Macromolecules, Reaction Kinetics, Process Chemistry & Scale-up, Pharmaceutical Sciences).
+  - `/publications` (`site/src/content/pages/publications.md`, rendered by `site/src/pages/publications.astro`): the 26 papers, each listed once, grouped by the About-diagram areas. Groups and their stable anchors (keep these ids; the diagram and the link row target them): Catalysis & Macromolecules `#catalysis-macromolecules` (plus NASCRE-5 and AIChE co-author talks), Reaction Kinetics `#reaction-kinetics`, Process Chemistry & Scale-up `#process-chemistry-scale-up`, Mathematical Modeling & Statistics `#modeling-statistics` (no standalone papers: the AIChE invited talk, the WTC 2025 talk video and the three site case studies), Pharmaceutical Sciences `#pharmaceutical-sciences`.
+  - The top of the page has a row of area links and the expertise diagram in clickable mode (see Working Notes); the group a click lands on briefly highlights.
   - `/patents` (`site/src/content/pages/patents.md`, rendered by `site/src/pages/patents.astro`): led by "Granted: 29 families (115 individual grants)", then selected grants by year.
   - `content/publications_patents/` holds the granted-patents register and receives PLSA's Mode 3 (granted-patents refresh) output; first run consumed 2026-12-17. A Mode 3 refresh updates `site/src/content/pages/patents.md` (not `publications.md`); the steps are in `granted_patents_register.md`.
 
@@ -98,6 +99,9 @@ job-search-agent's output only changes when Arjun manually triggers it
 when Arjun is actually working in this session.
 
 ## Working Notes
-- About-page expertise diagram: `site/src/components/ExpertiseVenn.astro` stacks layer PNGs from `site/public/images/about/venn/`. Source script: `content/about/expertise_venn.wl`. Regenerate with `wolframscript -file content/about/expertise_venn.wl light|dark site/public/images/about [wide] layers` (run for light and dark, with and without `wide`).
+- Expertise diagram: `site/src/components/ExpertiseVenn.astro` stacks layer PNGs from `site/public/images/about/venn/`.
+  - About uses it animated, with a `story`.
+  - Publications passes `links` (`c1`, `c2`, `c3`, `core` → group anchors): the figure is static and the three circles and the center are clickable. A click in an overlap goes to the nearer circle center; the header and frame aren't clickable. The click regions use circle centers and radii hard-coded in the component (`geo`), measured from the layer PNGs; re-measure them whenever the diagram geometry changes. The overlay is mouse/touch only, so the page keeps the text link row for keyboard and screen-reader users.
+  - Source script: `content/about/expertise_venn.wl`. Regenerate with `wolframscript -file content/about/expertise_venn.wl light|dark site/public/images/about [wide] layers` (run for light and dark, with and without `wide`).
 - Raw material lives in `content/`, organized by interest area, separate from the actual site codebase in `site/`.
 - When drafting page copy from notebooks/notes, keep the stats/Wolfram throughline explicit even on non-stats pages (e.g., note where Wolfram Language was used in the SDL or reaction engineering work).

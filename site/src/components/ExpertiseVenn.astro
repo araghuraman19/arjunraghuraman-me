@@ -15,12 +15,40 @@
  * in, then Reaction Kinetics & Transport arrives as the bridge between them and
  * pulses once, then the Mathematical Modeling / Statistics core settles in.
  * Without JavaScript, or with reduced motion, the full figure simply shows.
+ *
+ * With `links` (Publications page), the figure is static and the three circles and
+ * the shared center become clickable: a click in the center goes to links.core; a
+ * click where two circles overlap goes to the circle whose center is nearer.
+ * Hovering outlines the region a click would open. The overlay is mouse/touch
+ * only, so the page should also offer the same targets as ordinary links.
  */
 interface Props {
   alt: string;
-  story: string;
+  story?: string;
+  links?: { c1: string; c2: string; c3: string; core: string };
 }
-const { alt, story } = Astro.props;
+const { alt, story, links } = Astro.props;
+
+/* Circle centers and radii in image pixels, measured from the exported layer
+   PNGs (alpha bounding boxes of the c1/c2/c3 layers). Re-measure if the
+   geometry in content/about/expertise_venn.wl changes. */
+const geo = {
+  wide: { W: 2667, H: 1752, c: [[560.5, 780.5, 441.5], [1053.5, 780.5, 441.5], [807.0, 1207.5, 441.8]] },
+  tall: { W: 1778, H: 2200, c: [[610.5, 858.5, 497.5], [1166.0, 858.5, 497.8], [888.5, 1339.5, 497.5]] },
+};
+// outline of the region shared by all three circles, as a polygon
+const corePoints = (c: number[][]) => {
+  const pts: number[][] = [];
+  const cx = (c[0][0] + c[1][0] + c[2][0]) / 3, cy = (c[0][1] + c[1][1] + c[2][1]) / 3;
+  c.forEach(([x, y, r], i) => {
+    for (let k = 0; k < 720; k++) {
+      const t = (k / 720) * 2 * Math.PI, px = x + r * Math.cos(t), py = y + r * Math.sin(t);
+      if (c.every(([ox, oy, or], j) => j === i || Math.hypot(px - ox, py - oy) <= or + 0.5)) pts.push([px, py]);
+    }
+  });
+  pts.sort((a, b) => Math.atan2(a[1] - cy, a[0] - cx) - Math.atan2(b[1] - cy, b[0] - cx));
+  return pts.map((p) => p.map((v) => v.toFixed(1)).join(",")).join(" ");
+};
 
 const dir = "/images/about/venn";
 const layers = ["base", "c1", "c2", "c3", "core"] as const;
@@ -33,13 +61,29 @@ const vars = (layer: string) =>
   ].join(";");
 ---
 
-<figure class="venn" data-venn>
+<figure class:list={["venn", { "venn--nav": links }]} data-venn={links ? undefined : ""}>
   <div class="venn__stage" role="img" aria-label={alt}>
     {layers.map((layer) => (
       <div class={`venn__layer venn__layer--${layer}`} style={vars(layer)} aria-hidden="true" />
     ))}
+    {links &&
+      (["wide", "tall"] as const).map((lay) => (
+        <svg
+          class={`venn__hot venn__hot--${lay}`}
+          viewBox={`0 0 ${geo[lay].W} ${geo[lay].H}`}
+          preserveAspectRatio="none"
+          aria-hidden="true"
+          data-geo={JSON.stringify(geo[lay].c)}
+          data-links={JSON.stringify([links.c1, links.c2, links.c3, links.core])}
+        >
+          {geo[lay].c.map(([x, y, r], i) => (
+            <circle class="venn__outline" data-i={i} cx={x} cy={y} r={r} />
+          ))}
+          <polygon class="venn__outline" data-i="3" points={corePoints(geo[lay].c)} />
+        </svg>
+      ))}
   </div>
-  <p class="venn__story">{story}</p>
+  {story && <p class="venn__story">{story}</p>}
 </figure>
 
 <script is:inline>
@@ -61,6 +105,50 @@ const vars = (layer: string) =>
         { threshold: 0.35 }
       );
       io.observe(fig);
+    });
+  })();
+
+  /* clickable regions (Publications page) */
+  (function () {
+    document.querySelectorAll(".venn__hot").forEach(function (svg) {
+      var circ = JSON.parse(svg.getAttribute("data-geo"));
+      var links = JSON.parse(svg.getAttribute("data-links"));
+      var vb = svg.viewBox.baseVal;
+      var outlines = svg.querySelectorAll(".venn__outline");
+      function region(ev) {
+        var b = svg.getBoundingClientRect();
+        var x = ((ev.clientX - b.left) / b.width) * vb.width;
+        var y = ((ev.clientY - b.top) / b.height) * vb.height;
+        var inside = [], best = -1, bestD = Infinity;
+        circ.forEach(function (c, i) {
+          var d = Math.hypot(x - c[0], y - c[1]);
+          if (d <= c[2]) {
+            inside.push(i);
+            if (d < bestD) { bestD = d; best = i; }
+          }
+        });
+        if (inside.length === 3) return 3;
+        return best;
+      }
+      function show(i) {
+        outlines.forEach(function (o) {
+          o.classList.toggle("is-on", Number(o.getAttribute("data-i")) === i);
+        });
+        svg.style.cursor = i >= 0 ? "pointer" : "";
+      }
+      svg.addEventListener("mousemove", function (ev) { show(region(ev)); });
+      svg.addEventListener("mouseleave", function () { show(-1); });
+      svg.addEventListener("click", function (ev) {
+        var i = region(ev);
+        if (i < 0) return;
+        // same area again: the hash wouldn't change, so scroll there directly
+        if (location.hash === "#" + links[i]) {
+          var t = document.getElementById(links[i]);
+          if (t) t.scrollIntoView();
+        } else {
+          location.hash = links[i];
+        }
+      });
     });
   })();
 </script>
@@ -130,6 +218,42 @@ const vars = (layer: string) =>
       font-size: 0.95rem;
       color: var(--color-text-muted);
     }
+  }
+
+  /* ---- clickable regions (links) ---- */
+  .venn__hot {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .venn__hot--tall {
+    display: none;
+  }
+
+  @media (max-width: 900px) {
+    .venn__hot--wide {
+      display: none;
+    }
+
+    .venn__hot--tall {
+      display: block;
+    }
+  }
+
+  .venn__outline {
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 7;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .venn__outline.is-on {
+    opacity: 0.55;
+    stroke-width: 2.5;
   }
 
   /* ---- animation ---- */

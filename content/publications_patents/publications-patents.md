@@ -2,7 +2,9 @@
 
 ## Publications (26)
 
-Grouped by the areas in the diagram on the [About](/about) page. Each paper is listed once, under its main contribution; newest first within each group.
+Grouped by the areas in the diagram. Each paper is listed once, under its main contribution; newest first within each group.
+
+<a id="catalysis-macromolecules"></a>
 
 ### Catalysis & Macromolecules (5)
 
@@ -11,6 +13,13 @@ Grouped by the areas in the diagram on the [About](/about) page. Each paper is l
 - Sankaranarayanan, N. V. *et al.* [A Hexasaccharide Containing Rare 2-O-Sulfate-Glucuronic Acid Residues Selectively Activates Heparin Cofactor II.](https://doi.org/10.1002/anie.201609541) *Angew. Chem. Int. Ed.* 56, 2312–2317 (2017).
 - Raghuraman, A. *et al.* [Viral Inhibition Studies on Sulfated Lignin, a Chemically Modified Biopolymer and a Potential Mimic of Heparan Sulfate.](https://doi.org/10.1021/bm0701651) *Biomacromolecules* 8, 1759–1763 (2007).
 - Raghuraman, A. *et al.* [Structural Characterization of a Serendipitously Discovered Bioactive Macromolecule, Lignin Sulfate.](https://doi.org/10.1021/bm0503064) *Biomacromolecules* 6, 2822–2832 (2005).
+
+**Talks**
+
+- Talk: *Molecular Weight Distributions of Polyether Polyols.* *North American Symposium on Chemical Reaction Engineering (NASCRE-5)* (2025).
+- Co-author, polyether polyol talk with Benginur Demir and Carlos Villa. *AIChE Annual Meeting*, Minneapolis (2026).
+
+<a id="reaction-kinetics"></a>
 
 ### Reaction Kinetics (7)
 
@@ -22,12 +31,26 @@ Grouped by the areas in the diagram on the [About](/about) page. Each paper is l
 - Bennett, C. K. *et al.* [Strong Influence of the Nucleophile on the Rate and Selectivity of 1,2-Epoxyoctane Ring Opening Catalyzed by Tris(pentafluorophenyl)borane, B(C6F5)3.](https://doi.org/10.1021/acscatal.9b02607) *ACS Catal.* 9, 11589–11602 (2019).
 - Yu, Y. *et al.* [Mechanism of Regioselective Ring-Opening Reactions of 1,2-Epoxyoctane Catalyzed by Tris(pentafluorophenyl)borane: A Combined Experimental, Density Functional Theory, and Microkinetic Study.](https://doi.org/10.1021/acscatal.8b02632) *ACS Catal.* 8, 11119–11133 (2018).
 
+<a id="process-chemistry-scale-up"></a>
+
 ### Process Chemistry & Scale-up (2)
 
 *Most of the [granted patents](/patents) are process work in this area.*
 
 - Raghuraman, A. *et al.* [Triarylborane-Catalyzed Ring-Opening Polymerization of Propylene Oxide: A Pathway to Superior Polyurethanes.](https://doi.org/10.1021/acs.iecr.5c01981) *Ind. Eng. Chem. Res.* 64, 15982–15996 (2025).
 - Raghuraman, A. *et al.* [Sequential DMC/FAB-Catalyzed Alkoxylation toward High Primary Hydroxyl, High Molecular Weight Polyether Polyols.](https://doi.org/10.1021/acs.macromol.6b01363) *Macromolecules* 49, 6790–6798 (2016).
+
+<a id="modeling-statistics"></a>
+
+### Mathematical Modeling & Statistics
+
+No standalone papers in this area yet. Modeling features in the Reaction Kinetics papers from my collaboration with Northwestern researchers, and in polymer reaction engineering through the NASCRE-5 and AIChE talks listed under Catalysis & Macromolecules. Talks and worked examples:
+
+- Invited talk, "More Than One Kind of Noise": mixed-effects models for experiments with more than one source of variation. *AIChE Annual Meeting*, Minneapolis (2026).
+- Talk: [Wolfram-Powered Polymer Reaction Engineering: A Multiparadigm Approach](https://www.youtube.com/watch?v=Ge0sW3K9I8M) (video). *Wolfram Technology Conference* (2025).
+- Case studies on this site: [split-plot design](/statistics/corrosion-resistance), [multiresponse parameter estimation (α-pinene)](/statistics/alpha-pinene) and [Arrhenius reparameterization](/kinetics/arrhenius-reparameterization).
+
+<a id="pharmaceutical-sciences"></a>
 
 ### Pharmaceutical Sciences: Medicinal Chemistry & Drug Design (12)
 
