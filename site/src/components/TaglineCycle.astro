@@ -1,0 +1,184 @@
+---
+/**
+ * Home-page icon beside the tagline: experimentation -> parameter estimation ->
+ * plant -> back to experimentation, as a loop.
+ *  - 24-well plate (also reads as a vial reactor block) with a pipette adding to a
+ *    well; filled wells suggest a designed run in progress  (teal: --color-accent)
+ *  - joint confidence ellipse in theta1-theta2         (blue: --color-link)
+ *  - plant: column, vessel, stack                      (orange: --color-nav)
+ * Colors match the About diagram's three circles and follow the site theme.
+ * Plays once on load (pieces appear in order, arrows draw between them);
+ * static with reduced motion or without JavaScript.
+ */
+
+// 4 x 6 wells; fill strength per well (0 = empty), spreading out from A1
+const fills = [
+  [0.65, 0.45, 0.25, 0.1, 0, 0],
+  [0.45, 0.3, 0.55, 0, 0, 0],
+  [0.2, 0.6, 0, 0, 0, 0],
+  [0.35, 0, 0, 0, 0, 0],
+];
+const wells = fills.flatMap((row, i) =>
+  row.map((f, j) => ({ cx: 311.2 + 11.5 * j, cy: 72.5 + 11 * i, f }))
+);
+---
+
+<svg
+  class="cycle"
+  data-cycle
+  viewBox="196 0 304 310"
+  role="img"
+  aria-label="A loop: experiments run in a well plate, estimating model parameters, scaling to the plant, and back to new experiments."
+>
+  <g class="cycle__arrow cycle__arrow--1">
+    <path d="M407.7 103.3 A110 110 0 0 1 448.9 174.7" pathLength="1" />
+    <polyline points="441.6,165.6 448.9,174.7 453.4,164" />
+  </g>
+  <g class="cycle__arrow cycle__arrow--2">
+    <path d="M381.2 292 A110 110 0 0 1 298.8 292" pathLength="1" />
+    <polyline points="310.35,290.2 298.8,292 305.85,301.3" />
+  </g>
+  <g class="cycle__arrow cycle__arrow--3">
+    <path d="M231.1 174.7 A110 110 0 0 1 272.3 103.3" pathLength="1" />
+    <polyline points="268.1,114.2 272.3,103.3 260.7,104.8" />
+  </g>
+
+  <!-- experimentation: well plate (A1 corner clipped) with a pipette adding to the next well -->
+  <g class="cycle__step cycle__step--1">
+    <path class="line-teal" d="M306 62 L374 62 Q380 62 380 68 L380 110 Q380 116 374 116 L300 116 L300 68 Z" />
+    {wells.map((w) => (
+      <circle
+        class="well"
+        cx={w.cx}
+        cy={w.cy}
+        r="4.2"
+        style={w.f > 0 ? `fill-opacity:${w.f}` : "fill:none"}
+      />
+    ))}
+    <g transform="translate(345.7 72.5) rotate(28)">
+      <path class="pipette" d="M0 -1 L-2.6 -15 L2.6 -15 Z" />
+      <rect class="pipette" x="-4" y="-40" width="8" height="25" rx="2" />
+      <path class="line-neutral" d="M4 -34 L9 -32" />
+      <rect class="pipette" x="-2" y="-46" width="4" height="6" rx="1" />
+    </g>
+  </g>
+
+  <!-- parameter estimation: joint confidence region of (theta1, theta2) -->
+  <g class="cycle__step cycle__step--2">
+    <path class="line-neutral thin" d="M406 276 L406 214 M406 276 L470 276" />
+    <text class="cycle__label" x="473" y="284">θ<tspan dy="4" font-size="14">1</tspan></text>
+    <text class="cycle__label" x="399" y="222" text-anchor="end">θ<tspan dy="4" font-size="14">2</tspan></text>
+    <ellipse class="fill-blue line-blue" cx="439" cy="245" rx="25" ry="10" transform="rotate(-32 439 245)" />
+    <ellipse class="line-blue thin dashed" cx="439" cy="245" rx="12.5" ry="5" transform="rotate(-32 439 245)" />
+    <circle class="solid-blue" cx="439" cy="245" r="2.8" />
+  </g>
+
+  <!-- plant: column with trays, vessel, stack -->
+  <g class="cycle__step cycle__step--3">
+    <rect class="line-orange" x="214" y="210" width="15" height="62" rx="3" />
+    <path class="line-orange thin" d="M214 224 L229 224 M214 238 L229 238 M214 252 L229 252" />
+    <path class="line-orange" d="M229 217 L250 217 L250 238" />
+    <rect class="fill-orange line-orange" x="237" y="238" width="27" height="34" rx="6" />
+    <rect class="line-orange" x="271" y="220" width="7" height="52" rx="2" />
+    <path class="line-neutral thin" d="M204 272 L288 272" />
+  </g>
+</svg>
+
+<script is:inline>
+  (function () {
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reduce) return;
+    document.querySelectorAll("[data-cycle]").forEach(function (svg) {
+      svg.classList.add("cycle--armed");
+      requestAnimationFrame(function () {
+        requestAnimationFrame(function () { svg.classList.add("cycle--play"); });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .cycle {
+    display: block;
+    overflow: visible;
+  }
+
+  .line-teal,
+  .line-blue,
+  .line-orange,
+  .line-neutral,
+  .cycle__arrow path,
+  .cycle__arrow polyline {
+    fill: none;
+    stroke-width: 2.8; /* user units: the icon renders at about half size */
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .thin {
+    stroke-width: 1.8;
+  }
+
+  .dashed {
+    stroke-dasharray: 5 5;
+  }
+
+  .line-teal { stroke: var(--color-accent); }
+  .line-blue { stroke: var(--color-link); }
+  .line-orange { stroke: var(--color-nav); }
+  .line-neutral,
+  .cycle__arrow path,
+  .cycle__arrow polyline { stroke: var(--color-text-muted); }
+
+  .fill-teal { fill: var(--color-accent); fill-opacity: 0.3; }
+  .well { fill: var(--color-accent); stroke: var(--color-accent); stroke-width: 1.6; }
+  .pipette {
+    fill: var(--color-bg);
+    stroke: var(--color-text-muted);
+    stroke-width: 2.4;
+    stroke-linejoin: round;
+  }
+  .fill-blue { fill: var(--color-link); fill-opacity: 0.15; }
+  .fill-orange { fill: var(--color-nav); fill-opacity: 0.12; }
+  .solid-teal { fill: var(--color-accent); }
+  .solid-blue { fill: var(--color-link); }
+  .solid-neutral { fill: var(--color-text-muted); }
+
+  .cycle__label {
+    fill: var(--color-text-muted);
+    font-family: inherit;
+    font-size: 21px;
+    font-style: italic;
+  }
+
+  /* ---- motion: plays once on load ---- */
+  .cycle--armed .cycle__step,
+  .cycle--armed .cycle__arrow polyline {
+    opacity: 0;
+  }
+
+  .cycle--armed .cycle__arrow path {
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+  }
+
+  .cycle--play .cycle__step--1 { animation: cycle-in 0.6s ease-out 0.2s both; }
+  .cycle--play .cycle__arrow--1 path { animation: cycle-draw 0.5s ease-in-out 0.8s both; }
+  .cycle--play .cycle__arrow--1 polyline { animation: cycle-in 0.2s ease-out 1.25s both; }
+  .cycle--play .cycle__step--2 { animation: cycle-in 0.6s ease-out 1.4s both; }
+  .cycle--play .cycle__arrow--2 path { animation: cycle-draw 0.5s ease-in-out 2s both; }
+  .cycle--play .cycle__arrow--2 polyline { animation: cycle-in 0.2s ease-out 2.45s both; }
+  .cycle--play .cycle__step--3 { animation: cycle-in 0.6s ease-out 2.6s both; }
+  .cycle--play .cycle__arrow--3 path { animation: cycle-draw 0.5s ease-in-out 3.2s both; }
+  .cycle--play .cycle__arrow--3 polyline { animation: cycle-in 0.2s ease-out 3.65s both; }
+
+  @keyframes cycle-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes cycle-draw {
+    from { stroke-dashoffset: 1; }
+    to { stroke-dashoffset: 0; }
+  }
+</style>

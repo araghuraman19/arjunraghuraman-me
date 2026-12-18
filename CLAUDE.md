@@ -99,6 +99,7 @@ job-search-agent's output only changes when Arjun manually triggers it
 when Arjun is actually working in this session.
 
 ## Working Notes
+- Home-page loop icon: `site/src/components/TaglineCycle.astro`, an inline SVG beside the tagline in `site/src/pages/index.astro` (190 px to its right on desktop; 170 px under it at 640 px and below). It draws the tagline as a cycle: a 24-well plate with a pipette (teal, `--color-accent`: experimentation) → a θ1–θ2 joint confidence ellipse (blue, `--color-link`: modeling and parameter estimation) → a plant (orange, `--color-nav`: scale-up), with arrows looping back to the plate. Theme colors come from CSS variables, so it follows dark/light. It plays once on load (steps fade in, then the arrows draw); static with reduced motion or without JavaScript.
 - Expertise diagram: `site/src/components/ExpertiseVenn.astro` stacks layer PNGs from `site/public/images/about/venn/`.
   - `links` (`c1`, `c2`, `c3`, `core`) are hrefs: `#group` on the same page, `/publications#group` from another page. With links, the three circles and the center are clickable; a click in an overlap goes to the nearer circle center; the header and frame aren't clickable. The `animate` prop defaults to animating only when there are no links.
   - About: animated, with a `story`, and links to the matching Publications groups (no visible "clickable" hint; the closing line also links Publications). Publications: static, `#group` links, plus a text link row for keyboard and screen-reader users, since the overlay is mouse/touch only.
