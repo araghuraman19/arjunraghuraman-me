@@ -11,7 +11,7 @@ Full lists: [Publications](/publications) and [Patents](/patents).
 
 ## Now
 
-Chair (2027) of the ACS PMSE [Breakthroughs in Polymers (BIP) Forum](https://pmsedivision.org/breakthroughs-in-polymers-bip-forum/), after serving on its 2026 steering team. Nominations for the 2027 forum are open until January 29.
+Chair (2027) of the ACS PMSE [Breakthroughs in Polymers (BIP) Forum](https://pmsedivision.org/breakthroughs-in-polymers-bip-forum/), after serving on its steering team in 2025 and 2026. Nominations for the 2027 forum are open until January 29.
 
 Next up: panelist on biomanufacturing at Texas A&M's [Domestic Chemical Product Forum for a Safe, Sustainable and Secure Future](https://research.tamu.edu/funding/frontiers-in-research-summits/the-domestic-chemical-product-forum-for-a-safe-sustainable-and-secure-future/) (January 26–27, 2027, College Station).
 
@@ -27,7 +27,7 @@ Invited talk, "More Than One Kind of Noise," and panelist, *Statistics and Analy
 
 **ACS PMSE Breakthroughs in Polymers Forum** · ACS Fall Meeting, Chicago · August 2026
 
-Steering team for a forum that brings early-career polymer scientists from industry, government labs and other non-academic organizations together with leaders across industry, academia and government. The 2026 topics were adaptive soft materials and stimuli-responsive polymers, and polymers for electronics and energy. In that second session, the AI discussion weighed real promise against the limits of training data and the need for human vetting. As 2027 chair, I'm leading the San Diego forum (August 24, 2027) on self-driving laboratories for soft matter and on taking polymeric materials to market.
+Steering team (2025–2026) for a forum that brings early-career polymer scientists from industry, government labs and other non-academic organizations together with leaders across industry, academia and government. The 2026 topics were adaptive soft materials and stimuli-responsive polymers, and polymers for electronics and energy. In that second session, the AI discussion weighed real promise against the limits of training data and the need for human vetting. As 2027 chair, I'm leading the San Diego forum (August 24, 2027) on self-driving laboratories for soft matter and on taking polymeric materials to market.
 
 **Texas A&M University, Department of Chemistry** · 2026
 

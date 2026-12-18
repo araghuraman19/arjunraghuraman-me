@@ -3,28 +3,11 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import AxisRule from "../components/AxisRule.astro";
 import TaglineCycle from "../components/TaglineCycle.astro";
 
-// Mirrors the About-page figure: the center (modeling & statistics) and the
-// kinetics circle are the core; SDL and PK are emerging areas.
+// The home page stays minimal: the About page tells the full story (diagram,
+// core areas), so only emerging interests are listed here.
 const areaGroups = [
   {
-    heading: "Core Interest Areas",
-    areas: [
-      {
-        title: "Mathematical Modeling & Statistics",
-        href: "/statistics",
-        description:
-          "Designing experiments and getting the most from the data they produce, worked in Wolfram Language.",
-      },
-      {
-        title: "Reaction Kinetics",
-        href: "/kinetics",
-        description:
-          "Rate constants from laboratory and reactor data: nonlinear least squares, maximum likelihood and identifiability.",
-      },
-    ],
-  },
-  {
-    heading: "Emerging Interest Areas",
+    heading: "Emerging Research Interests",
     areas: [
       {
         title: "Self-Driving Labs & Automation",
@@ -53,7 +36,7 @@ const areaGroups = [
       </p>
       <div class="hero__cycle"><TaglineCycle /></div>
     </div>
-    <a href="/about">About me &rarr;</a>
+    <a class="hero__about" href="/about">About me &rarr;</a>
   </section>
 
   <div class="axis-rule-wrap">
@@ -96,6 +79,25 @@ const areaGroups = [
 <style>
   .hero {
     margin-top: var(--space-2);
+  }
+
+  /* the main way into the site: a quiet outlined button */
+  .hero__about {
+    display: inline-block;
+    margin-top: var(--space-2);
+    padding: 0.45rem 1rem;
+    border: 1px solid var(--color-accent);
+    border-radius: 4px;
+    color: var(--color-accent);
+    font-weight: 500;
+    text-decoration: none;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+
+  .hero__about:hover,
+  .hero__about:focus-visible {
+    background: var(--color-accent);
+    color: var(--color-accent-contrast);
   }
 
   .hero__tagline {
