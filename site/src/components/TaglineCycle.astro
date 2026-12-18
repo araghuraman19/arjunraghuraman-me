@@ -7,8 +7,9 @@
  *  - joint confidence ellipse in theta1-theta2         (blue: --color-link)
  *  - plant: column, vessel, stack                      (orange: --color-nav)
  * Colors match the About diagram's three circles and follow the site theme.
- * Plays once on load (pieces appear in order, arrows draw between them);
- * static with reduced motion or without JavaScript.
+ * On load, the pieces appear in order and the arrows draw between them; after
+ * that the arrows keep flowing slowly (moving dashes) while the page is open.
+ * Static with reduced motion or without JavaScript.
  */
 
 // 4 x 6 wells; fill strength per well (0 = empty), spreading out from A1
@@ -93,6 +94,8 @@ const wells = fills.flatMap((row, i) =>
       requestAnimationFrame(function () {
         requestAnimationFrame(function () { svg.classList.add("cycle--play"); });
       });
+      // after the opening sequence (~3.9s), keep the arrows flowing
+      setTimeout(function () { svg.classList.add("cycle--flow"); }, 4200);
     });
   })();
 </script>
@@ -171,6 +174,19 @@ const wells = fills.flatMap((row, i) =>
   .cycle--play .cycle__step--3 { animation: cycle-in 0.6s ease-out 2.6s both; }
   .cycle--play .cycle__arrow--3 path { animation: cycle-draw 0.5s ease-in-out 3.2s both; }
   .cycle--play .cycle__arrow--3 polyline { animation: cycle-in 0.2s ease-out 3.65s both; }
+
+  /* continuous slow flow around the loop: dashes move along each arrow
+     (period 0.085 of the arc; one cycle moves exactly 10 periods, so it loops seamlessly) */
+  .cycle--flow .cycle__arrow path {
+    stroke-dasharray: 0.05 0.035;
+    stroke-dashoffset: 0;
+    animation: cycle-flow 8s linear infinite;
+  }
+
+  @keyframes cycle-flow {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -0.85; }
+  }
 
   @keyframes cycle-in {
     from { opacity: 0; }
