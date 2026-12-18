@@ -16,7 +16,7 @@ const { Content } = await render(entry);
 
 <BaseLayout title={entry.data.title} description={entry.data.tagline}>
   <article class="prose">
-    <a class="label-mono" href="/kinetics">&larr; Kinetics &amp; PK</a>
+    <a class="label-mono" href="/kinetics">&larr; Kinetics</a>
     <h1>{entry.data.title}</h1>
     {entry.data.tagline && <p class="tagline">{entry.data.tagline}</p>}
     <Content />

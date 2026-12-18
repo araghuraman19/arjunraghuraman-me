@@ -31,11 +31,11 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
   2. Self-Driving Labs / Process Automation & Sensors
      - Sterling's course reference
      - Paper — placeholder until ready
-  3. Kinetics & PK (`/kinetics`)
+  3. Kinetics (`/kinetics`; renamed from "Kinetics & PK" 2026-12-17)
      - Live 2026-10-31 with its first article, Arrhenius reparameterization (`site/src/content/kinetics/`, raw material in `content/kinetics/`).
      - Framing: one toolkit (nonlinear least squares, Jacobians, parameter identifiability, experimental design) across reaction kinetics and PK/PD models. No pharmacokinetics content yet. Since 2026-12-17 the Home page lists Pharmacokinetics under "Emerging Interest Areas" as plain text with no link; add the link (to `/kinetics` or a PK page) once a PK project is finished. Don't announce PK as "coming soon" anywhere.
      - Kept deliberately simple for now (decided 2026-10-31); reorganize into a broader section with subsections later, as new work unfolds.
-     - The α-pinene case study stays under Statistics (decided 2026-10-31); it and the Arrhenius article cross-link via "Related" lines.
+     - The α-pinene case study stays under Statistics (decided 2026-10-31); it and the Arrhenius article cross-link via "Related" lines, and since 2026-12-17 it is also cross-listed on the `/kinetics` index with an "In Modeling & Statistics" note.
   4. Protein Folding & Design
      - No original content yet. Do NOT use "coming soon" language. Instead: reference Robert's blog with Arjun's own commentary/notes layered on top.
   5. Agentic Workflows
@@ -43,7 +43,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 - **Music** — content ready: Spotify links + short "what I'm doing now" text (practice, listening)
 - **About / Now** — bio, current role, current focus
 - **Community / Affiliations** — light-touch mentions, not hard sells: BIP Forum (ACS PMSE), The Lens, Varinia's agentic workflow course
-- **Publications & Patents** — recommended addition given 29 granted patent families (115 individual grants) / 26 publications. Live at `/publications`. `content/publications_patents/` holds the granted-patents register and receives PLSA's Mode 3 (granted-patents refresh) output; first run consumed 2026-12-17.
+- **Publications & Patents** — recommended addition given 29 granted patent families (115 individual grants) / 26 publications. Live at `/publications`. Since 2026-12-17 the nav has separate "Publications" (`/publications`) and "Patents" (`/publications#patents`) links, the page heading is plain text, and the 26 papers are grouped once each by the About-diagram areas (Catalysis & Macromolecules, Reaction Kinetics, Process Chemistry & Scale-up, Pharmaceutical Sciences). `content/publications_patents/` holds the granted-patents register and receives PLSA's Mode 3 (granted-patents refresh) output; first run consumed 2026-12-17.
 
 ## Content Status
 | Content | Status |
@@ -52,8 +52,8 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 | Alpha-Pinene Estimation | Ready |
 | Music (links + text) | Ready |
 | SDL / Automation / Sensors | Partial — waiting on paper |
-| Kinetics & PK: Arrhenius Reparameterization | Ready |
-| Kinetics & PK: pharmacokinetics content | Not started |
+| Kinetics: Arrhenius Reparameterization | Ready |
+| Kinetics: pharmacokinetics content | Not started |
 | Protein Folding & Design | No original content — reference Robert's blog + commentary |
 | Agentic Workflows | Not ready — excluded from launch |
 | BIP / Lens / Varinia's course blurbs | Not started |

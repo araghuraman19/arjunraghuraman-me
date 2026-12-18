@@ -1,15 +1,20 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const articles = (await getCollection("kinetics")).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+// Kinetics case studies that live in another section, cross-listed here.
+const crossListed = [
+  { entry: await getEntry("caseStudies", "alpha-pinene"), href: "/statistics/alpha-pinene", section: "Modeling & Statistics" },
+];
 ---
 
-<BaseLayout title="Kinetics & PK">
+<BaseLayout title="Kinetics">
   <article class="prose">
-    <h1>Kinetics &amp; PK</h1>
+    <h1>Kinetics</h1>
     <p>
       Rate laws fitted to reactor data and a compartment model fitted to
       plasma and metabolite concentrations share the same core structure: a
@@ -29,6 +34,15 @@ const articles = (await getCollection("kinetics")).sort(
           <li>
             <a href={`/kinetics/${entry.id}`}>{entry.data.title}</a>
             {entry.data.tagline && <p>{entry.data.tagline}</p>}
+          </li>
+        ))
+      }
+      {
+        crossListed.map(({ entry, href, section }) => (
+          <li>
+            <a href={href}>{entry.data.title}</a>
+            {entry.data.tagline && <p>{entry.data.tagline}</p>}
+            <p class="article-list__where">In {section}</p>
           </li>
         ))
       }
@@ -56,5 +70,10 @@ const articles = (await getCollection("kinetics")).sort(
   .article-list p {
     margin-top: 0.25rem;
     color: var(--color-text-muted);
+  }
+
+  .article-list__where {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
   }
 </style>

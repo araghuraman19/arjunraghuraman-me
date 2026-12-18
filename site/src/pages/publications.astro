@@ -8,11 +8,7 @@ const { Content } = await render(entry);
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <article class="prose">
-    <h1>
-      {entry.data.title.includes("Patents")
-        ? <>{entry.data.title.replace(/Patents$/, "")}<a href="#patents" class="jump">Patents</a></>
-        : entry.data.title}
-    </h1>
+    <h1>{entry.data.title}</h1>
     <Content />
   </article>
 </BaseLayout>
@@ -24,12 +20,5 @@ const { Content } = await render(entry);
 
   .prose :global(a) {
     color: var(--color-link);
-  }
-
-  /* "Patents" in the title jumps to the patents section */
-  .prose h1 .jump {
-    text-decoration: underline;
-    text-decoration-thickness: 0.06em;
-    text-underline-offset: 0.15em;
   }
 </style>
