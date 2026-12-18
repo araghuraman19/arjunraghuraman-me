@@ -49,7 +49,7 @@ arjun-me-project/
 | Kinetics & PK: pharmacokinetics content | Not started |
 | Protein Folding & Design | Robert's blog plus my own commentary (no "coming soon") |
 | Community blurbs (BIP Forum, The Lens, Varinia's course) | Not started |
-| Publications & Patents | Live. Patent counts (29 families, 115 individual grants, grants-issued basis) tracked in `content/publications_patents/granted_patents_register.md` + `granted_patents.csv`; PLSA Mode 3 refreshes land in the same folder (first run 2026-12-17) |
+| Publications / Patents | Live as two pages, `/publications` (papers) and `/patents` (grants). Patent counts (29 families, 115 individual grants, grants-issued basis) tracked in `content/publications_patents/granted_patents_register.md` + `granted_patents.csv`; PLSA Mode 3 refreshes land in the same folder (first run 2026-12-17) |
 | Agentic Workflows | Excluded from launch until PLSA or JSA is presentable |
 
 Unfinished sections are hidden entirely, with no "coming soon" indicators anywhere.
@@ -62,7 +62,7 @@ The site defaults to dark mode. Light is opt-in via the toggle and remembered pe
 |---|---|---|
 | **JSA → WA** | Every session, WA reads the latest report in `../job-search-agent/output/`, compares it with the `content/` inventory, and suggests new projects or angles | Working. Path fixed 2026-09-22 (`/Users/arjun/Documents/Python/job-search-agent/output/`). |
 | **PLSA → WA** | WA reading PLSA reports | Not implemented. `CLAUDE.md` reads only JSA. Add it if WA should see PLSA themes directly. |
-| **PLSA Mode 3 → WA** | Granted-patents delta for a Publications & Patents page | Manual for now. Formalize once that page is committed. |
+| **PLSA Mode 3 → WA** | Granted-patents delta for the Patents page (`site/src/content/pages/patents.md`) | Manual for now; steps in `content/publications_patents/granted_patents_register.md`. |
 | **Wolfram work → WA** | Notebooks and write-ups placed in `content/` | Manual (file drop) |
 
 This is a snapshot comparison made when a session runs, not a live sync. JSA's output only changes when I trigger it (about every 2 days).
@@ -80,6 +80,7 @@ This is a snapshot comparison made when a session runs, not a live sync. JSA's o
 
 One line per meaningful change. Mirror each entry in the hub README's changelog.
 
+- 2026-12-17: Patents moved to their own page, `/patents` (`site/src/content/pages/patents.md` + `site/src/pages/patents.astro`), led by "Granted: 29 families (115 individual grants)"; `/publications` is papers only, with the four groups as main headings. Nav "Patents" now links to `/patents`; About's closing line links both pages. PLSA Mode 3 refreshes now update `patents.md`. Phone (tall) expertise diagram: caption set in the site's teal; tall images re-rendered.
 - 2026-12-17: Publications: the 26 papers grouped (each once, newest first) by the About-diagram areas: Catalysis & Macromolecules (5), Reaction Kinetics (7), Process Chemistry & Scale-up (2), Pharmaceutical Sciences (12); patents unchanged. Nav: separate "Publications" and "Patents" (`/publications#patents`) links; the "Patents" jump link in the page heading removed. Kinetics: page renamed from "Kinetics & PK", back link updated, α-pinene case study cross-listed from Modeling & Statistics.
 - 2026-12-17: About page: expertise diagram is now an animated, layered component (`site/src/components/ExpertiseVenn.astro`; circles and core build in once on scroll, static under reduced motion or without JS). Landscape layout above 900 px runs to the page wrapper's width; the tall layout is used below. Layers live in `site/public/images/about/venn/` (wide/tall × light/dark × base/c1/c2/c3/core); full static exports are `expertise_venn{,_wide}{,-dark}.png`. Regenerate with `wolframscript -file content/about/expertise_venn.wl light|dark site/public/images/about [wide] layers` (run for light and dark, with and without `wide`). Intro merged into one PhD/modeling paragraph with a Wolfram Language link. `Figure.astro` gained an optional `narrowMedia` prop (default unchanged).
 - 2026-12-17: Home page restructured to mirror the About graphic: tagline under the name; "Core Interest Areas" (Mathematical Modeling & Statistics, Reaction Kinetics) and "Emerging Interest Areas" (Self-Driving Labs & Automation; Pharmacokinetics, unlinked until there's PK content); Music as its own block; old Home "Now" removed (About has the current one). Nav labels now "Modeling & Statistics" and "Kinetics". Music page: Tony Levin-signed StingRay photo (`site/public/images/music/tony-levin-signed-bass.webp`).

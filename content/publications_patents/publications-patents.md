@@ -24,7 +24,7 @@ Grouped by the areas in the diagram on the [About](/about) page. Each paper is l
 
 ### Process Chemistry & Scale-up (2)
 
-*Most of the [granted patents](#patents) below are process work in this area.*
+*Most of the [granted patents](/patents) are process work in this area.*
 
 - Raghuraman, A. *et al.* [Triarylborane-Catalyzed Ring-Opening Polymerization of Propylene Oxide: A Pathway to Superior Polyurethanes.](https://doi.org/10.1021/acs.iecr.5c01981) *Ind. Eng. Chem. Res.* 64, 15982–15996 (2025).
 - Raghuraman, A. *et al.* [Sequential DMC/FAB-Catalyzed Alkoxylation toward High Primary Hydroxyl, High Molecular Weight Polyether Polyols.](https://doi.org/10.1021/acs.macromol.6b01363) *Macromolecules* 49, 6790–6798 (2016).

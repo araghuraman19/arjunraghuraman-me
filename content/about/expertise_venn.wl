@@ -101,8 +101,9 @@ Switch[layout,
    FaceForm[None], EdgeForm[Directive[inkMuted, AbsoluteThickness[1.2]]],
    Rectangle[{-xHalf, frameBot}, {xHalf, frameTop}, RoundingRadius -> 0.12],
    Text[Style[leadTitle, ink, Bold, 17, FontFamily -> font], {0, frameBot + 0.47}],
+   (* the caption is the takeaway on phones: set in the site's teal accent *)
    Text[Style["I enjoy working across these intersections\nto make technologies viable and commercial.",
-     inkMuted, 14, FontFamily -> font, TextAlignment -> Center, LineSpacing -> {1.15, 0}],
+     teal, 14, FontFamily -> font, TextAlignment -> Center, LineSpacing -> {1.15, 0}],
     {0, frameBot + 0.21}]};
  body = {discLayers, coreLayer, frameLayer};
  xL = -xHalf; xR = xHalf; imgSize = 640; baseName = "expertise_venn"; layerTag = "tall";

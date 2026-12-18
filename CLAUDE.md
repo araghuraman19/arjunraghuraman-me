@@ -43,7 +43,10 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 - **Music** — content ready: Spotify links + short "what I'm doing now" text (practice, listening)
 - **About / Now** — bio, current role, current focus
 - **Community / Affiliations** — light-touch mentions, not hard sells: BIP Forum (ACS PMSE), The Lens, Varinia's agentic workflow course
-- **Publications & Patents** — recommended addition given 29 granted patent families (115 individual grants) / 26 publications. Live at `/publications`. Since 2026-12-17 the nav has separate "Publications" (`/publications`) and "Patents" (`/publications#patents`) links, the page heading is plain text, and the 26 papers are grouped once each by the About-diagram areas (Catalysis & Macromolecules, Reaction Kinetics, Process Chemistry & Scale-up, Pharmaceutical Sciences). `content/publications_patents/` holds the granted-patents register and receives PLSA's Mode 3 (granted-patents refresh) output; first run consumed 2026-12-17.
+- **Publications** and **Patents** — separate pages since 2026-12-17, each with its own nav link.
+  - `/publications` (`site/src/content/pages/publications.md`): the 26 papers, each listed once, grouped by the About-diagram areas (Catalysis & Macromolecules, Reaction Kinetics, Process Chemistry & Scale-up, Pharmaceutical Sciences).
+  - `/patents` (`site/src/content/pages/patents.md`, rendered by `site/src/pages/patents.astro`): led by "Granted: 29 families (115 individual grants)", then selected grants by year.
+  - `content/publications_patents/` holds the granted-patents register and receives PLSA's Mode 3 (granted-patents refresh) output; first run consumed 2026-12-17. A Mode 3 refresh updates `site/src/content/pages/patents.md` (not `publications.md`); the steps are in `granted_patents_register.md`.
 
 ## Content Status
 | Content | Status |
@@ -57,7 +60,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 | Protein Folding & Design | No original content — reference Robert's blog + commentary |
 | Agentic Workflows | Not ready — excluded from launch |
 | BIP / Lens / Varinia's course blurbs | Not started |
-| Publications & Patents | Live — patents updated 2026-12-17 from PLSA Mode 3's first refresh; counts tracked in `content/publications_patents/granted_patents_register.md` |
+| Publications / Patents | Live as two pages (`/publications`, `/patents`) — patents updated 2026-12-17 from PLSA Mode 3's first refresh; counts tracked in `content/publications_patents/granted_patents_register.md` |
 
 ## Decisions (confirmed)
 - Static site generator: Astro

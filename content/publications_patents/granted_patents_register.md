@@ -54,4 +54,4 @@ When a new PLSA Mode 3 refresh lands:
 
 1. Add or remove rows in the CSV.
 2. Update the counts in this file.
-3. Update the website heading in `site/src/content/pages/publications.md` and its `description`. Then update `content/publications_patents/publications-patents.md` (the content copy) and the figure in `CLAUDE.md`.
+3. Update the website count line in `site/src/content/pages/patents.md` and its `description`. Then update `content/publications_patents/publications-patents.md` (the content copy) and the figure in `CLAUDE.md`.
