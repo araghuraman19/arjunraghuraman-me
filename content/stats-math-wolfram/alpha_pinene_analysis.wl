@@ -180,7 +180,7 @@ Do[
 
     svdPlotTheme = ListLogPlot[{svdCentered, svdResidual},
        PlotMarkers -> {Automatic, 10}, PlotStyle -> Thick,
-       PlotLegends -> Placed[LineLegend[Automatic, {"centered data matrix", "residual matrix (5-response fit)"}, LegendLayout -> "Row"], Below],
+       PlotLegends -> Placed[LineLegend[Automatic, {"Before fit: centered data matrix", "After fit: residual matrix"}, LegendLayout -> "Row"], Below],
        Frame -> True, FrameLabel -> {"Singular value index", "Singular value (log scale)"},
        PlotLabel -> "Singular values: detecting response dependencies",
        Joined -> True, ImageSize -> plotW, Background -> None, FrameStyle -> frameC, ImagePadding -> plotPad,
