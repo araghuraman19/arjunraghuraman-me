@@ -72,11 +72,11 @@ coreGraphics[cs_, r_] := {
 leadTitle = "Industrial Technology Platform Leadership";
 leadCaption = "I enjoy working across these intersections to make technologies viable and commercial.";
 (* desktop only; on phones the page shows this as HTML text under the tall figure *)
-storyLines = "Biomacromolecules and catalysis began\nwith my PhD and postdoc. Synthetic\nmacromolecules, kinetics and scale" <> hy <> "up\ncame with industry. Along the way, I\ncame to see mathematical modeling and\nstatistics as the core, and they matter\neven more in the age of AI.";
+storyLines = "Biomacromolecules and catalysis began\nwith my PhD and postdoc. Synthetic\nmacromolecules, reaction engineering\nand scale" <> hy <> "up came with industry. Along\nthe way, I came to see mathematical\nmodeling and statistics as the core, and\nthey matter even more in the age of AI.";
 
 discNames = {
-   {"Catalysis &\nMacromolecules", "Lewis" <> hy <> "acid catalysis\npolyether polyols", teal},
-   {"Reaction Kinetics\n& Transport", "kinetics" <> dot <> "mass & energy\nparameter estimation", blue},
+   {"Macromolecules &\nBiomacromolecules", "polyether polyols\nprotein" <> hy <> "targeted design", teal},
+   {"Catalysis &\nReaction\nEngineering", "catalysis" <> dot <> "kinetics\nmass & energy transport", blue},
    {"Process Chemistry\n& Scale" <> hy <> "up", "design of experiments\nlab to plant", orange}};
 
 r = 1.;
@@ -113,13 +113,13 @@ Switch[layout,
  (* landscape: same circles, leadership label and caption in a column to the right *)
  dd = 1.12;
  centers = {{-dd/2, dd/(2 Sqrt[3])}, {dd/2, dd/(2 Sqrt[3])}, {0, -dd/Sqrt[3]}};
- lobePos = {{-1.02, 0.40}, {1.02, 0.40}, centers[[3]] + {0, -0.40}};
+ lobePos = {{-1.00, 0.40}, {1.02, 0.40}, centers[[3]] + {0, -0.40}};
  lobe[i_] := lobePos[[i]];
  yTopC = centers[[1, 2]] + r; yBotC = centers[[3, 2]] - r;
  xL = -(dd/2 + r + 0.20); xR = 4.15; xText = 1.95;
  frameTop = yTopC + 0.18; frameBot = yBotC - 0.18;
  discLayers = Table[{disc[centers[[i]], r, discNames[[i, 3]]],
-    Text[Style[discNames[[i, 1]], discNames[[i, 3]], Bold, 18, FontFamily -> font,
+    Text[Style[discNames[[i, 1]], discNames[[i, 3]], Bold, If[i == 1, 17, 18], FontFamily -> font,
       TextAlignment -> Center], lobe[i]]}, {i, 3}];
  coreLayer = coreGraphics[centers, r];
  frameLayer = {

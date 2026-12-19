@@ -8,11 +8,10 @@ const { Content } = await render(entry);
 
 // Group anchors in src/content/pages/publications.md
 const areas = [
-  { href: "#catalysis-macromolecules", label: "Catalysis & Macromolecules" },
-  { href: "#reaction-kinetics", label: "Reaction Kinetics" },
+  { href: "#macromolecules-biomacromolecules", label: "Macromolecules & Biomacromolecules" },
+  { href: "#catalysis-reaction-engineering", label: "Catalysis & Reaction Engineering" },
   { href: "#process-chemistry-scale-up", label: "Process Chemistry & Scale-up" },
   { href: "#modeling-statistics", label: "Modeling & Statistics" },
-  { href: "#pharmaceutical-sciences", label: "Pharmaceutical Sciences" },
 ];
 ---
 
@@ -25,10 +24,10 @@ const areas = [
     </nav>
     <div class="pub-venn">
       <ExpertiseVenn
-        alt="Expertise diagram: Catalysis & Macromolecules, Reaction Kinetics & Transport, and Process Chemistry & Scale-up overlap at a shared center, Mathematical Modeling and Statistics. Each area links to its group of papers below."
+        alt="Expertise diagram: Macromolecules & Biomacromolecules, Catalysis & Reaction Engineering, and Process Chemistry & Scale-up overlap at a shared center, Mathematical Modeling and Statistics. Each area links to its group of papers below."
         links={{
-          c1: "#catalysis-macromolecules",
-          c2: "#reaction-kinetics",
+          c1: "#macromolecules-biomacromolecules",
+          c2: "#catalysis-reaction-engineering",
           c3: "#process-chemistry-scale-up",
           core: "#modeling-statistics",
         }}
@@ -41,6 +40,10 @@ const areas = [
 <style>
   .prose :global(h2) {
     color: var(--color-accent);
+    scroll-margin-top: var(--space-3);
+  }
+
+  .prose :global(h3) {
     scroll-margin-top: var(--space-3);
   }
 
@@ -93,8 +96,8 @@ const areas = [
 
   /* the group a click or link lands on gets a brief highlight */
   /* (markdown wraps each <a id> in its own paragraph, just before the heading) */
-  .prose :global(p:has(> a[id]:target) + h2),
-  .prose :global(a[id]:target + h2) {
+  .prose :global(p:has(> a[id]:target) + :is(h2, h3)),
+  .prose :global(a[id]:target + :is(h2, h3)) {
     animation: pub-flash 1.6s ease-out;
   }
 
