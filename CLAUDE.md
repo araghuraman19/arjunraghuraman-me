@@ -28,7 +28,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
   1. Statistics, Math & Wolfram
      - Mixed Effects Models (content ready)
      - Alpha-Pinene Estimation — WLS, rotated responses (content ready)
-  2. Self-Driving Labs / Process Automation & Sensors
+  2. Self-Driving Labs & Pilot Plants (`/sdl-pilot-plants`; renamed from "SDL & Automation" 2026-12-19, old URL redirects)
      - Sterling's course reference
      - Paper — placeholder until ready
   3. Kinetics (`/kinetics`; renamed from "Kinetics & PK" 2026-12-17)
@@ -55,7 +55,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 | Mixed Effects Models | Ready |
 | Alpha-Pinene Estimation | Ready |
 | Music (links + text) | Ready |
-| SDL / Automation / Sensors | Partial — waiting on paper |
+| SDL & Pilot Plants (`/sdl-pilot-plants`) | Partial; waiting on paper |
 | Kinetics: Arrhenius Reparameterization | Ready |
 | Kinetics: pharmacokinetics content | Not started |
 | Protein Folding & Design | No original content — reference Robert's blog + commentary |

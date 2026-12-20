@@ -44,7 +44,7 @@ arjun-me-project/
 | Statistics, Math & Wolfram: Mixed Effects Models | Ready |
 | Statistics, Math & Wolfram: Alpha-Pinene Estimation | Ready |
 | Music (Spotify links + "now" text) | Ready |
-| SDL / Automation / Sensors | Partial; waiting on the paper |
+| SDL & Pilot Plants (`/sdl-pilot-plants`) | Partial; waiting on the paper |
 | Kinetics & PK (`/kinetics`): Arrhenius Reparameterization | Ready. Light and dark figures exported from `content/kinetics/ArrheniusJacobianEigen_themed.wl` (`wolframscript -file ... light|dark`) |
 | Kinetics & PK: pharmacokinetics content | Not started |
 | Protein Folding & Design | Robert's blog plus my own commentary (no "coming soon") |
@@ -80,6 +80,7 @@ This is a snapshot comparison made when a session runs, not a live sync. JSA's o
 
 One line per meaningful change. Mirror each entry in the hub README's changelog.
 
+- 2026-12-19: "SDL & Automation" renamed "Self-Driving Labs & Pilot Plants" (automation is part of both): page moved to `/sdl-pilot-plants` (content unchanged apart from title and description), nav label "SDL & Pilot Plants", Home card title, link and blurb updated (blurb now runs "from automated benchtop experiments to pilot plants"). `site/public/_redirects` sends the old `/sdl-automation` URL (with or without trailing slash) to the new page with a 301.
 - 2026-12-18: Expertise diagram relabeled: green circle "Macromolecules & Biomacromolecules", blue circle "Catalysis & Reaction Engineering" (catalysis moved in from green; reaction engineering covers kinetics and transport). Script, all 24 images and alt text updated; desktop story text says "reaction engineering". Publications regrouped to match: Macromolecules & Biomacromolecules (16, with Synthetic macromolecules and Biomacromolecules & protein targets subgroups, the latter absorbing the former Pharmaceutical Sciences group), Catalysis & Reaction Engineering (8, now including Uno 2018), Process Chemistry & Scale-up (2), Modeling & Statistics. New anchors, old anchors kept as aliases.
 - 2026-12-17: Patents list now has 29 entries, one per family: the Singapore grant SG11201603259WB folded into the EP3063199B1 entry (same 2013-10 family), and the missing 2016-01 sulfide-capture family added under 2020 as GC0010892A (plain text; no working Google Patents page). Counts (29 families, 115 grants) unchanged. Register: `on_site` means "lists", GC0010892A marked `yes`, and a new update step checks one list entry per family.
 - 2026-12-17: Home: "Core Interest Areas" removed (the About page carries the core areas); the remaining section is now "Emerging Research Interests" (Self-Driving Labs & Automation, Pharmacokinetics); "About me →" is an outlined accent button. Loop icon arrows keep flowing slowly after the intro. About: BIP steering team now 2025–2026 (Now and Recent Talks).
