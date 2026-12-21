@@ -10,8 +10,8 @@ const { Content } = await render(entry);
 
 <BaseLayout title={entry.data.title} description={entry.data.description}>
   <article class="prose">
-    <h1>{entry.data.title}</h1>
-    <p class="pub-hint" id="diagram">Click a topic in the Venn diagram</p>
+    {/* the page is titled Publications (browser tab, nav); the heading is the instruction */}
+    <h1 class="pub-title" id="diagram">Click a topic in the Venn diagram</h1>
     <div class="pub-venn">
       <ExpertiseVenn
         alt="Expertise diagram: Macromolecules & Biomacromolecules, Catalysis & Reaction Engineering, and Process Chemistry & Scale-up overlap at a shared center, Mathematical Modeling and Statistics. Each area links to its group of papers below."
@@ -53,32 +53,9 @@ const { Content } = await render(entry);
     color: var(--color-link);
   }
 
-  /* instruction under the title: nav-tab monospace in the main text color
-     (white in dark theme, near-black in light). It pulses three times after
-     the page loads to catch the eye, then stays still. */
-  .pub-hint {
+  /* the heading doubles as the instruction; links back to it land just below the nav */
+  .pub-title {
     scroll-margin-top: var(--space-3);
-    margin-bottom: var(--space-2);
-    font-family: var(--font-mono);
-    font-size: 0.85rem;
-    color: var(--color-text);
-    animation: hint-pulse 1.4s ease-in-out 0.6s 3;
-  }
-
-  @keyframes hint-pulse {
-    0%,
-    100% {
-      opacity: 1;
-    }
-    50% {
-      opacity: 0.25;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .pub-hint {
-      animation: none;
-    }
   }
 
   /* same sizing as the About page: tall layout up to 900px, wide beyond */

@@ -80,6 +80,7 @@ This is a snapshot comparison made when a session runs, not a live sync. JSA's o
 
 One line per meaningful change. Mirror each entry in the hub README's changelog.
 
+- 2026-12-20: Publications: "Click a topic in the Venn diagram" now replaces the redundant "Publications" heading as the page's h1, in the normal heading style (the tab title and nav still say Publications); the pulse animation is gone.
 - 2026-12-20: Publications hint reworded to "Click a topic in the Venn diagram" (the leadership frame and header aren't clickable, only the circles and the center); now in the main text color (white in dark theme) and pulses three times after load (off with reduced motion).
 - 2026-12-20: SDL rename reverted: back to "SDL & Automation" at `/sdl-automation` (page, nav, Home card as before 2026-12-19); `_redirects` now sends `/sdl-pilot-plants` (with or without trailing slash) back to it with a 301.
 - 2026-12-20: Publications: the row of area links under the title removed (the clickable diagram does that job); the hint now reads "Click an area of the diagram" under the page title, in nav-tab monospace (0.85rem) and the diagram's blue (`--color-link`, as in the Catalysis & Reaction Engineering circle).
