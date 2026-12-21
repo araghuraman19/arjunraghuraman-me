@@ -80,6 +80,7 @@ This is a snapshot comparison made when a session runs, not a live sync. JSA's o
 
 One line per meaningful change. Mirror each entry in the hub README's changelog.
 
+- 2026-12-20: Publications: visible "Publications" heading restored (matches Patents); under it, "Click a topic in the Venn diagram" (only the circles and the center are clickable) in nav-tab monospace and the main text color, pulsing three times after load (off with reduced motion).
 - 2026-12-20: Publications: "Click a topic in the Venn diagram" (only the circles and the center are clickable) is shown in place of the redundant "Publications" heading, in the same h1 style, no animation. "Publications" stays the h1, visually hidden, for screen readers and search engines.
 - 2026-12-20: Publications: "Click a topic in the Venn diagram" now replaces the redundant "Publications" heading as the page's h1, in the normal heading style (the tab title and nav still say Publications); the pulse animation is gone.
 - 2026-12-20: Publications hint reworded to "Click a topic in the Venn diagram" (the leadership frame and header aren't clickable, only the circles and the center); now in the main text color (white in dark theme) and pulses three times after load (off with reduced motion).
