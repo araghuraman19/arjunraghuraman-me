@@ -28,7 +28,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
   1. Statistics, Math & Wolfram
      - Mixed Effects Models (content ready)
      - Alpha-Pinene Estimation — WLS, rotated responses (content ready)
-  2. Self-Driving Labs & Pilot Plants (`/sdl-pilot-plants`; renamed from "SDL & Automation" 2026-12-19, old URL redirects)
+  2. Self-Driving Labs / Process Automation & Sensors
      - Sterling's course reference
      - Paper — placeholder until ready
   3. Kinetics (`/kinetics`; renamed from "Kinetics & PK" 2026-12-17)
@@ -44,8 +44,8 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 - **About / Now** — bio, current role, current focus
 - **Community / Affiliations** — light-touch mentions, not hard sells: BIP Forum (ACS PMSE), The Lens, Varinia's agentic workflow course
 - **Publications** and **Patents** — separate pages since 2026-12-17, each with its own nav link.
-  - `/publications` (`site/src/content/pages/publications.md`, rendered by `site/src/pages/publications.astro`): the 26 papers, each listed once, grouped by the About-diagram areas. Groups and their stable anchors (keep these ids; the diagram and the link row target them): Macromolecules & Biomacromolecules `#macromolecules-biomacromolecules` (16: subgroups Synthetic macromolecules, with the NASCRE-5 and AIChE co-author talks, and Biomacromolecules & protein targets `#biomacromolecules`, which holds the PhD/postdoc medicinal chemistry papers), Catalysis & Reaction Engineering `#catalysis-reaction-engineering` (8), Process Chemistry & Scale-up `#process-chemistry-scale-up` (2), Mathematical Modeling & Statistics `#modeling-statistics` (no standalone papers: the AIChE invited talk, the WTC 2025 talk video and the three site case studies). The old ids `#catalysis-macromolecules`, `#reaction-kinetics` and `#pharmaceutical-sciences` are kept as aliases so earlier links still land.
-  - The top of the page has a row of area links and the expertise diagram in clickable mode (see Working Notes); the group a click lands on briefly highlights.
+  - `/publications` (`site/src/content/pages/publications.md`, rendered by `site/src/pages/publications.astro`): the 26 papers, each listed once, grouped by the About-diagram areas. Groups and their stable anchors (keep these ids; the diagram targets them): Macromolecules & Biomacromolecules `#macromolecules-biomacromolecules` (16: subgroups Synthetic macromolecules, with the NASCRE-5 and AIChE co-author talks, and Biomacromolecules & protein targets `#biomacromolecules`, which holds the PhD/postdoc medicinal chemistry papers), Catalysis & Reaction Engineering `#catalysis-reaction-engineering` (8), Process Chemistry & Scale-up `#process-chemistry-scale-up` (2), Mathematical Modeling & Statistics `#modeling-statistics` (no standalone papers: the AIChE invited talk, the WTC 2025 talk video and the three site case studies). The old ids `#catalysis-macromolecules`, `#reaction-kinetics` and `#pharmaceutical-sciences` are kept as aliases so earlier links still land.
+  - Under the title, a blue monospace hint ("Click an area of the diagram", `id="diagram"`, the target of the "↑ Back to the top" links), then the expertise diagram in clickable mode (see Working Notes); the group a click lands on briefly highlights.
   - `/patents` (`site/src/content/pages/patents.md`, rendered by `site/src/pages/patents.astro`): led by "Granted: 29 families (115 individual grants)", then selected grants by year.
   - `content/publications_patents/` holds the granted-patents register and receives PLSA's Mode 3 (granted-patents refresh) output; first run consumed 2026-12-17. A Mode 3 refresh updates `site/src/content/pages/patents.md` (not `publications.md`); the steps are in `granted_patents_register.md`.
 
@@ -55,7 +55,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 | Mixed Effects Models | Ready |
 | Alpha-Pinene Estimation | Ready |
 | Music (links + text) | Ready |
-| SDL & Pilot Plants (`/sdl-pilot-plants`) | Partial; waiting on paper |
+| SDL / Automation / Sensors | Partial — waiting on paper |
 | Kinetics: Arrhenius Reparameterization | Ready |
 | Kinetics: pharmacokinetics content | Not started |
 | Protein Folding & Design | No original content — reference Robert's blog + commentary |
@@ -102,7 +102,7 @@ when Arjun is actually working in this session.
 - Home-page loop icon: `site/src/components/TaglineCycle.astro`, an inline SVG beside the tagline in `site/src/pages/index.astro` (190 px to its right on desktop; 170 px under it at 640 px and below). It draws the tagline as a cycle: a 24-well plate with a pipette (teal, `--color-accent`: experimentation) → a θ1–θ2 joint confidence ellipse (blue, `--color-link`: modeling and parameter estimation) → a plant (orange, `--color-nav`: scale-up), with arrows looping back to the plate. Theme colors come from CSS variables, so it follows dark/light. On load the steps fade in and the arrows draw (~4 s); after that the arrows keep flowing as slowly moving dashes (8 s per cycle). Static with reduced motion or without JavaScript.
 - Expertise diagram: `site/src/components/ExpertiseVenn.astro` stacks layer PNGs from `site/public/images/about/venn/`.
   - `links` (`c1`, `c2`, `c3`, `core`) are hrefs: `#group` on the same page, `/publications#group` from another page. With links, the three circles and the center are clickable; a click in an overlap goes to the nearer circle center; the header and frame aren't clickable. The `animate` prop defaults to animating only when there are no links.
-  - About: animated, with a `story`, and links to the matching Publications groups (no visible "clickable" hint; the closing line also links Publications). Publications: static, `#group` links, plus a text link row for keyboard and screen-reader users, since the overlay is mouse/touch only.
+  - About: animated, with a `story`, and links to the matching Publications groups (no visible "clickable" hint; the closing line also links Publications). Publications: static, `#group` links. The overlay is mouse/touch only; the text link row that served keyboard and screen-reader users was removed 2026-12-20.
   - The click regions use circle centers and radii hard-coded in the component (`geo`), measured from the layer PNGs; re-measure them whenever the diagram geometry changes.
   - Source script: `content/about/expertise_venn.wl`. Regenerate with `wolframscript -file content/about/expertise_venn.wl light|dark site/public/images/about [wide] layers` (run for light and dark, with and without `wide`).
 - Raw material lives in `content/`, organized by interest area, separate from the actual site codebase in `site/`.
