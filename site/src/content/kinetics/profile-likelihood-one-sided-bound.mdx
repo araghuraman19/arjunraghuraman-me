@@ -8,7 +8,7 @@ import Figure from "../../components/Figure.astro";
 
 Profile likelihood is a way of asking what a dataset says about one parameter at a time. The parameter of interest is fixed at a series of values; at each one the remaining parameters are re-optimized; and the resulting rise in the objective is read as a likelihood ratio statistic. Plotting that statistic against the fixed parameter traces out a profile, and the range over which it stays below a threshold is the interval the data actually support.
 
-It earns its keep in two situations. The first is a parameter that carries a weak direction in the fit — the near-degeneracy that shows up as a long, thin confidence region, as in the [α-pinene case study](/statistics/alpha-pinene). The second is as a check on the Wald interval for a parameter that is well determined: agreement between the two is reassuring, and disagreement is a signal that the quadratic approximation has stopped holding.
+It earns its keep in two situations. The first is a parameter that carries a weak direction in the fit, as in the [α-pinene case study](/statistics/alpha-pinene), where one direction in parameter space is far less determined than the rest and turns out to be almost entirely a single rate constant. The second is as a check on the Wald interval for a parameter that is well determined: agreement between the two is reassuring, and disagreement is a signal that the quadratic approximation has stopped holding.
 
 It is most valuable at the extreme of the first case. When a direction is weak enough that the surface never turns back up on one side, there is no interval left to report — only a bound. That is the situation here.
 
@@ -165,7 +165,7 @@ On that choice, Λ as defined here estimates σ from the same fit, and χ² is i
 
 ## Takeaway
 
-A Wald interval is the estimate plus or minus 1.96 standard errors, and in a nonlinear fit those standard errors are the square roots of the diagonal of the parameter covariance matrix, (J<sup>T</sup>W<sup>−1</sup>J)<sup>−1</sup>, evaluated at the optimum. That matrix is the curvature of the sum of squares, so the interval amounts to fitting a quadratic at one point and trusting it out to the limits. When the data say almost nothing about a parameter, that point is arbitrary and the extrapolation can fail with no warning. A profile asks a more direct question: which values of k can these data rule out?
+A Wald interval is the estimate plus or minus about two standard errors, and in a nonlinear fit those standard errors are the square roots of the diagonal of the parameter covariance matrix, (J<sup>T</sup>W<sup>−1</sup>J)<sup>−1</sup>, evaluated at the optimum. The matrix being inverted there is the curvature of the sum of squares, so the interval amounts to fitting a quadratic at one point and trusting it out to the limits. When the data say almost nothing about a parameter, that point is arbitrary and the extrapolation can fail with no warning. A profile asks a more direct question: which values of k can these data rule out?
 
 Here the answer is everything below about 2.61, and nothing above it. That is less than a point estimate with an error bar appears to offer, but it is what the experiment contains. Getting more would take a different experiment, with measurements before t = 2.
 
