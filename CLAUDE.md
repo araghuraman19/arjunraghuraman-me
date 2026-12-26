@@ -34,7 +34,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
   3. Kinetics (`/kinetics`; renamed from "Kinetics & PK" 2026-12-17)
      - Live 2026-10-31 with its first article, Arrhenius reparameterization (`site/src/content/kinetics/`, raw material in `content/kinetics/`).
      - Framing: one toolkit (nonlinear least squares, Jacobians, parameter identifiability, experimental design) across reaction kinetics and PK/PD models. No dedicated pharmacokinetics article yet. Since 2026-12-25 "Pharmacokinetics" under "Emerging Research Interests" on the Home page links to `/kinetics` (Arjun's decision; it replaces the 2026-12-17 rule that held the link back until a PK project was finished, so don't remove it). Don't announce PK as "coming soon" anywhere.
-     - Second article (drafted 2026-12-25, not deployed until Arjun has reviewed it): Structural and Practical Identifiability (`structural-and-practical-identifiability.mdx`, `order: 2`). Native to Kinetics; cross-listed on `/statistics` with an "In Kinetics" note. It links to the Arrhenius article for the practical half instead of re-deriving it, and the two cross-link via "Related" lines.
+     - Second article (live 2026-12-25): Structural and Practical Identifiability (`structural-and-practical-identifiability.mdx`, `order: 2`). Native to Kinetics; cross-listed on `/statistics` with an "In Kinetics" note. It links to the Arrhenius article for the practical half instead of re-deriving it, and the two cross-link via "Related" lines.
      - Kept deliberately simple for now (decided 2026-10-31); reorganize into a broader section with subsections later, as new work unfolds.
      - The α-pinene case study stays under Statistics (decided 2026-10-31); it and the Arrhenius article cross-link via "Related" lines, and since 2026-12-17 it is also cross-listed on the `/kinetics` index with an "In Modeling & Statistics" note.
   4. Protein Folding & Design
@@ -58,7 +58,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 | Music (links + text) | Ready |
 | SDL / Automation / Sensors | Partial — waiting on paper |
 | Kinetics: Arrhenius Reparameterization | Ready |
-| Kinetics: Structural and Practical Identifiability | Drafted 2026-12-25; awaiting Arjun's review before deploy |
+| Kinetics: Structural and Practical Identifiability | Ready |
 | Kinetics: pharmacokinetics content | Not started |
 | Protein Folding & Design | No original content — reference Robert's blog + commentary |
 | Agentic Workflows | Not ready — excluded from launch |
