@@ -47,6 +47,7 @@ arjun-me-project/
 | SDL / Automation / Sensors | Partial; waiting on the paper |
 | Kinetics (`/kinetics`): Arrhenius Reparameterization | Ready. Light and dark figures exported from `content/kinetics/ArrheniusJacobianEigen_themed.wl` (`wolframscript -file ... light|dark`) |
 | Kinetics: Structural and Practical Identifiability | Ready. Cross-listed on `/statistics` |
+| Kinetics: Profile Likelihood | Ready. Cross-listed on `/statistics`. Figures exported from `content/kinetics/ProfileLikelihoodFigures.wl` |
 | Kinetics: pharmacokinetics content | Not started (the Home page's Pharmacokinetics entry links to `/kinetics`) |
 | Protein Folding & Design | Robert's blog plus my own commentary (no "coming soon") |
 | Community blurbs (BIP Forum, The Lens, Varinia's course) | Not started |
@@ -81,6 +82,7 @@ This is a snapshot comparison made when a session runs, not a live sync. JSA's o
 
 One line per meaningful change. Mirror each entry in the hub README's changelog.
 
+- 2026-12-25: Kinetics: third article published, "Profile Likelihood: A Bound Where There Is No Interval" (`/kinetics/profile-likelihood-one-sided-bound`), with two light/dark figure pairs (`profile_unobserved_rise`, `profile_lambda`), cross-listed on `/statistics`. One-line scope note added to "Structural and Practical Identifiability". Statistics: the split-plot (corrosion resistance) case study has a new introduction on why split-plot structure is the ordinary case in industrial experiments.
 - 2026-12-25: Kinetics: second article published, "Structural and Practical Identifiability" (`/kinetics/structural-and-practical-identifiability`), cross-listed on `/statistics` with an "In Kinetics" note and cross-linked with the Arrhenius article. Home: "Pharmacokinetics" now links to `/kinetics` (replaces the rule that held the link until a PK project was finished).
 - 2026-12-20: Publications: visible "Publications" heading restored (matches Patents); under it, "Click a topic in the Venn diagram" (only the circles and the center are clickable) in nav-tab monospace and the main text color, pulsing three times after load (off with reduced motion).
 - 2026-12-20: Publications: "Click a topic in the Venn diagram" (only the circles and the center are clickable) is shown in place of the redundant "Publications" heading, in the same h1 style, no animation. "Publications" stays the h1, visually hidden, for screen readers and search engines.

@@ -35,6 +35,8 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
      - Live 2026-10-31 with its first article, Arrhenius reparameterization (`site/src/content/kinetics/`, raw material in `content/kinetics/`).
      - Framing: one toolkit (nonlinear least squares, Jacobians, parameter identifiability, experimental design) across reaction kinetics and PK/PD models. No dedicated pharmacokinetics article yet. Since 2026-12-25 "Pharmacokinetics" under "Emerging Research Interests" on the Home page links to `/kinetics` (Arjun's decision; it replaces the 2026-12-17 rule that held the link back until a PK project was finished, so don't remove it). Don't announce PK as "coming soon" anywhere.
      - Second article (live 2026-12-25): Structural and Practical Identifiability (`structural-and-practical-identifiability.mdx`, `order: 2`). Native to Kinetics; cross-listed on `/statistics` with an "In Kinetics" note. It links to the Arrhenius article for the practical half instead of re-deriving it, and the two cross-link via "Related" lines.
+     - Third article (live 2026-12-25): Profile Likelihood: A Bound Where There Is No Interval (`profile-likelihood-one-sided-bound.mdx`, `order: 3`), a simulated example of a one-sided bound, also cross-listed on `/statistics`. Its section on comparing Λ against an unconverted F cutoff is kept on purpose; don't tidy it away. Listing and figure script: `content/kinetics/profile_likelihood_listing.md` (local only, not committed), `ProfileLikelihoodFigures.wl`; figures published as `profile_*`.
+     - Both identifiability articles carry a one-line scope note ("General exposition; the applied work is in preparation."). Keep it.
      - Kept deliberately simple for now (decided 2026-10-31); reorganize into a broader section with subsections later, as new work unfolds.
      - The α-pinene case study stays under Statistics (decided 2026-10-31); it and the Arrhenius article cross-link via "Related" lines, and since 2026-12-17 it is also cross-listed on the `/kinetics` index with an "In Modeling & Statistics" note.
   4. Protein Folding & Design
@@ -59,6 +61,7 @@ Hiring managers/interviewers (e.g., job applications with an optional "personal 
 | SDL / Automation / Sensors | Partial — waiting on paper |
 | Kinetics: Arrhenius Reparameterization | Ready |
 | Kinetics: Structural and Practical Identifiability | Ready |
+| Kinetics: Profile Likelihood | Ready |
 | Kinetics: pharmacokinetics content | Not started |
 | Protein Folding & Design | No original content — reference Robert's blog + commentary |
 | Agentic Workflows | Not ready — excluded from launch |

@@ -1,0 +1,178 @@
+---
+title: "Profile Likelihood: A Bound Where There Is No Interval"
+tagline: "A fit returns a rate constant of 19.3 when the truth is 3, with a confidence interval of zero width. Profiling the likelihood recovers what the data actually say: a lower bound, and nothing else."
+order: 3
+---
+
+import Figure from "../../components/Figure.astro";
+
+Profile likelihood is a way of asking what a dataset says about one parameter at a time. The parameter of interest is fixed at a series of values; at each one the remaining parameters are re-optimized; and the resulting rise in the objective is read as a likelihood ratio statistic. Plotting that statistic against the fixed parameter traces out a profile, and the range over which it stays below a threshold is the interval the data actually support.
+
+It earns its keep in two situations. The first is a parameter that carries a weak direction in the fit — the near-degeneracy that shows up as a long, thin confidence region, as in the [α-pinene case study](/statistics/alpha-pinene). The second is as a check on the Wald interval for a parameter that is well determined: agreement between the two is reassuring, and disagreement is a signal that the quadratic approximation has stopped holding.
+
+It is most valuable at the extreme of the first case. When a direction is weak enough that the surface never turns back up on one side, there is no interval left to report — only a bound. That is the situation here.
+
+The cost is real. A profile is one constrained re-optimization per grid point, so a hundred-point profile is a hundred fits.
+
+This article works an example in which a profile likelihood identifies a lower bound. The dataset is simulated, and it does not hold enough information to pin down a confidence interval for the rate constant. It does hold enough to establish how small that rate constant cannot be.
+
+The symptom is worth seeing first. A two-parameter fit to 61 points, with a true rate constant of k = 3, returns 19.3378 with a 95% confidence interval of **\{19.3378, 19.3378\}**.
+
+The problem is not that the standard error is too small. The estimate itself is arbitrary, and the standard error reports no uncertainty about it at all. No rescaling of the interval would make it useful, because it is centered on a number that means nothing. What the data support is k ≥ 2.61, with no upper bound at all — and the profile is what recovers it.
+
+*General exposition; the applied work is in preparation.*
+
+## The model and the data
+
+The model is a saturating first-order response, y = A(1 − exp(−kt)), with A = 1, k = 3 and normally distributed noise with σ = 0.01. It is sampled only from t = 2 to t = 5:
+
+```wolfram
+A = 1.;
+k = 3.;
+sigma = 0.01;
+
+x = Range[2, 5, 0.05];
+n = Length[x];
+
+SeedRandom[123456];
+yobs = Table[
+   A*(1 - Exp[-k*t]) + RandomVariate[NormalDistribution[0, sigma]],
+   {t, x}
+   ];
+```
+
+By t = 2 the response has already reached 99.75% of its plateau. The information about k is in the rise, and the rise is over before the first measurement:
+
+<Figure
+  src="/images/kinetics/profile_unobserved_rise.png"
+  alt="Three model curves with rate constants 2.61, 3 and 19.3 rise from zero at visibly different speeds and become indistinguishable by t = 2. A shaded band covers the region below t = 2, where no measurements were taken. All 61 observations lie on the flat plateau beyond it."
+  caption="Fig. 1. The bound, the truth and the fitted value. The three curves separate only in the shaded region, where nothing was measured."
+/>
+
+In the terms of [Structural and Practical Identifiability](/kinetics/structural-and-practical-identifiability), this is a purely practical failure. A noise-free curve over the same window would determine k exactly. These 61 noisy points do not.
+
+## The fit, and the standard error it reports
+
+```wolfram
+nlm = NonlinearModelFit[
+   Transpose[{x, yobs}],
+   th1*(1 - Exp[-th2*t]),
+   {th1, th2},
+   t
+   ];
+
+nlm["BestFitParameters"]
+(* {th1 -> 0.998882, th2 -> 19.3378} *)
+
+nlm["ParameterConfidenceIntervals"]
+(* {{0.996268, 1.0015}, {19.3378, 19.3378}} *)
+```
+
+The plateau height A is estimated well. For k, the optimizer moves along a sum of squares that is almost perfectly flat, and it stops where its tolerance runs out. That is all 19.3378 is: a stopping point.
+
+The interval is a Wald interval. The standard error behind it is the square root of a diagonal element of the parameter covariance matrix at the optimum — s²(J<sup>T</sup>J)<sup>−1</sup> for an unweighted fit like this one, which is the curvature of the sum of squares, inverted. Along k there is no curvature to invert, and where exact arithmetic would return an enormous standard error, finite precision returns zero instead.
+
+So the direction the data say least about is the one reported with perfect precision.
+
+## The profile
+
+The profile likelihood doesn't rely on curvature at a single point. Fix k at a value, re-fit everything else, and record how much worse the best achievable fit has become. Then repeat across a grid of k.
+
+With normal errors, and σ replaced by its best estimate at each step, the likelihood is proportional to SS<sup>−n/2</sup>. The likelihood-ratio statistic is then
+
+Λ(k) = n·ln(SS<sub>profile</sub>(k) / SS<sub>min</sub>)
+
+where SS<sub>min</sub> = 0.00613986 is the sum of squares from the full fit.
+
+```wolfram
+ssemin = Total[nlm["FitResiduals"]^2];
+
+gridk = Range[1, 19, 0.1];
+
+lambda[kv_] := Module[{m, e},
+   m = NonlinearModelFit[
+     Transpose[{x, yobs}],
+     th1*(1 - Exp[-kv*t]),
+     {th1},
+     t
+     ];
+   e = m["FitResiduals"];
+   n*Log[Total[e^2]/ssemin]
+   ];
+
+likratio = lambda /@ gridk;
+```
+
+Values of k with Λ(k) below a threshold are compatible with the data. The 95% threshold used here is χ²₁(0.95) = 3.84146:
+
+```wolfram
+int = Interpolation[Transpose[{gridk, likratio}], InterpolationOrder -> 3];
+
+FindRoot[int[kk] == InverseCDF[ChiSquareDistribution[1], 0.95], {kk, 2.6}]
+(* {kk -> 2.61023} *)
+```
+
+<Figure
+  src="/images/kinetics/profile_lambda.png"
+  alt="The profile statistic falls steeply as k increases, crosses the 3.84 threshold at k = 2.61, then flattens to zero and never rises again. The fitted value, 19.3, sits far out along the flat portion."
+  caption="Fig. 2. The profile statistic Λ(k). It crosses the threshold once, on the low side, so the data give a lower bound on k and no upper bound."
+/>
+
+There is one crossing, at **k ≥ 2.610**. Small values of k are ruled out because they predict a response still visibly rising at t = 2. Large values are never ruled out: as k grows, the model becomes a flat line over the measured window, and a flat line fits these data essentially as well as anything else. The true value, 3, is inside the interval. So is 19.3, and so is 1,000.
+
+## Why one degree of freedom
+
+The model has two parameters and an unknown σ, so why χ² with *one* degree of freedom? Because the degrees of freedom in a likelihood-ratio test count the **restrictions**, not the parameters. Fixing k is one restriction. A costs nothing, because it is re-estimated at every k. σ costs nothing either, because it is re-estimated in both the numerator and the denominator.
+
+There is a caveat. The χ² result is a large-sample one, and it assumes that the data carry some information in the direction being profiled.
+
+## A near-miss worth keeping
+
+My first version of the last step compared Λ against an F critical value:
+
+```wolfram
+(* wrong: Lambda is on the chi-square scale, the cutoff is not *)
+FindRoot[int[kk] == InverseCDF[FRatioDistribution[1, n - 2], 0.95], {kk, 2.5}]
+```
+
+An F cutoff is a legitimate choice, but Λ is not an F statistic. It has to be converted into one first, with F = (exp(Λ/n) − 1)(n − p), where p = 2 is the number of fitted parameters:
+
+```wolfram
+intF = Interpolation[
+   Transpose[{gridk, (Exp[likratio/n] - 1) (n - 2)}],
+   InterpolationOrder -> 3
+   ];
+
+FindRoot[intF[kk] == InverseCDF[FRatioDistribution[1, n - 2], 0.95], {kk, 2.5}]
+```
+
+Done consistently, F(1, 59; 0.95) = 4.00398 gives k ≥ 2.594, against 2.610 from χ².
+
+Nothing in the output gave the mistake away. The same conversion can be run the other way, putting the F cutoff on the Λ scale as n·ln(1 + F/(n − p)), and at n = 61 that moves it only from 4.004 to 4.005. The error was invisible here because the design is large. It would not have been on a small one:
+
+| <span style="text-transform: none">n</span> | <span style="text-transform: none">χ²(1)</span> | <span style="text-transform: none">F(1, n−2)</span> | <span style="text-transform: none">F cutoff on the Λ scale</span> | <span style="text-transform: none">% above χ²</span> |
+|---|---|---|---|---|
+| 9 | 3.841 | 5.591 | 5.284 | 37.6 |
+| 15 | 3.841 | 4.667 | 4.601 | 19.8 |
+| 30 | 3.841 | 4.196 | 4.189 | 9.1 |
+| 61 | 3.841 | 4.004 | 4.005 | 4.3 |
+| 200 | 3.841 | 3.889 | 3.890 | 1.3 |
+| 1000 | 3.841 | 3.851 | 3.851 | 0.3 |
+
+The table holds two separate lessons. The gap between the third and fourth columns is my mistake: negligible at n = 61, about 6% at n = 9. The last column is the effect of a legitimate choice between two consistent calibrations: 4% at n = 61, 38% at n = 9.
+
+On that choice, Λ as defined here estimates σ from the same fit, and χ² is its large-sample reference. F is the finite-sample alternative, which allows for the limited residual degrees of freedom, and it is the safer choice for a small dataset. (If σ were known independently, the statistic would be (SS<sub>profile</sub> − SS<sub>min</sub>)/σ², and χ² would need no such correction.)
+
+## Takeaway
+
+A Wald interval is the estimate plus or minus 1.96 standard errors, and in a nonlinear fit those standard errors are the square roots of the diagonal of the parameter covariance matrix, (J<sup>T</sup>W<sup>−1</sup>J)<sup>−1</sup>, evaluated at the optimum. That matrix is the curvature of the sum of squares, so the interval amounts to fitting a quadratic at one point and trusting it out to the limits. When the data say almost nothing about a parameter, that point is arbitrary and the extrapolation can fail with no warning. A profile asks a more direct question: which values of k can these data rule out?
+
+Here the answer is everything below about 2.61, and nothing above it. That is less than a point estimate with an error bar appears to offer, but it is what the experiment contains. Getting more would take a different experiment, with measurements before t = 2.
+
+If a fit reports a standard error of zero, or one that looks too good for the data behind it, profiling that parameter is a principled way to quote it.
+
+---
+
+[Get in touch](/contact) if you would like a copy of the Wolfram notebook.
+
+**Related:** [Structural and Practical Identifiability](/kinetics/structural-and-practical-identifiability), the general frame for the practical failure worked through here.
