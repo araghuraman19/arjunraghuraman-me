@@ -1,0 +1,128 @@
+---
+title: "Structural and Practical Identifiability: Two Questions, One of Which Needs No Data"
+tagline: "The term “identifiability” is used in the literature on parameter estimation in nonlinear optimization problems. Whether a model's parameters can be uniquely recovered at all is a question about the model and the measurement, and it can be answered before any experiment. After experimentation, whether your dataset recovers them is a separate question."
+order: 2
+---
+
+You have written down a mechanistic model, and you plan to fit it to measurements. Will the fit give you the parameters?
+
+That is really two questions. One of them can be answered the day the equations are written, before a single data point exists. It is asked of the model and the measurement, never of a dataset, and if the answer is no, no quantity or quality of data will change it. The other question is about the data you actually collected.
+
+The first is called **structural identifiability** and the second **practical identifiability**. The two failures can look alike in a fit report, with huge standard errors and parameters that drift with starting values, but they have different causes and different fixes.
+
+## The two questions
+
+Write the model in a general form:
+
+- **x′ = f(x, u, θ)** describes how the system evolves. The states are x, the inputs you control are u, and the unknown parameters are θ.
+- **y = h(x, θ)** describes what the instrument reports.
+
+Together, f and h turn a set of parameter values into a predicted output curve y(t). Both kinds of identifiability are about running that arrow backwards.
+
+### Structural identifiability
+
+The model is structurally identifiable if the map from parameters to predicted output is **injective**: if y(t; θ₁) = y(t; θ₂) for all t, then θ₁ = θ₂.
+
+“Injective” means one-to-one: different inputs always give different outputs. So the statement says that different parameter values always produce different predicted curves. Turned around, which is the more useful direction: if two parameter sets produce the same curve, they must be the same parameter set.
+
+The structural identifiability question asks:
+
+> Hand me the exact, noise-free curve this model produces. Can I work backwards to one set of parameters, or could some other parameter values have produced that identical curve? If something else could, those parameters are structurally non-identifiable. Not because the data is bad. Because they make literally the same prediction, so nothing could ever tell them apart.
+
+The map runs from parameters to *predicted* output. No data appears in it anywhere, which is why the question can be settled with algebra alone.
+
+One detail: a parameter set can be *unique*, with no other set anywhere giving the same curve (global identifiability), or only *isolated*, with no other set nearby but possibly a few distinct alternatives further away (local identifiability). Isolated is often enough, if physical reasoning rules out the alternatives.
+
+### Practical identifiability
+
+Practical identifiability asks whether the dataset in hand bounds the parameters to finite intervals. For positive quantities such as rate constants and volumes, “finite” is best judged on a log scale.
+
+This question depends on everything the structural question ignores: how many samples, at what times, at which input levels, and with how much experimental noise.
+
+## A parameter pair that no dataset can separate
+
+Suppose A is consumed by two parallel first-order reactions, A → B with rate constant k₁ and A → C with rate constant k₂, in a batch reactor. You measure only A. Then
+
+C<sub>A</sub>(t) = C<sub>A0</sub>·exp[−(k₁ + k₂)t]
+
+Only the **sum** k₁ + k₂ appears. The pairs (1, 3) and (2, 2) give curves that coincide at every point. Therefore, even with a large dataset and a perfect instrument, only the sum can be known.
+
+The Jacobian says the same thing. These are the sensitivities of C<sub>A</sub> to the two rate constants, in Wolfram:
+
+```wolfram
+cA = cA0 Exp[-(k1 + k2) t];
+cB = cA0 k1/(k1 + k2) (1 - Exp[-(k1 + k2) t]);
+
+D[cA, {{k1, k2}}]  (* both entries: -cA0 t Exp[-(k1 + k2) t] *)
+
+(* rank of the sensitivity matrix, exact arithmetic, three sampling times *)
+sens[y_] := D[y, {{k1, k2}}] /. {cA0 -> 1, k1 -> 1, k2 -> 3};
+rank[ys_] := MatrixRank[Join @@ Table[sens[ys], {t, {1/2, 1, 2}}]];
+
+{rank[{cA}], rank[{cA, cB}]}  (* {1, 2} *)
+```
+
+The two columns are not merely close to parallel. They are the same column, symbolically, so the rank is 1 for two parameters whatever the sampling times.
+
+Now measure B as well:
+
+C<sub>B</sub>(t) = C<sub>A0</sub>·[k₁/(k₁ + k₂)]·(1 − exp[−(k₁ + k₂)t])
+
+The fraction k₁/(k₁ + k₂) has appeared. A gives the sum, B gives the fraction, and together they give both constants. The reactor and the chemistry are unchanged. The only difference is one more measured species.
+
+The pattern is general: when one species is measured and it disappears by several competing first-order routes, only the total loss rate can be recovered. Splitting it takes a measurement of something downstream of at least one route.
+
+## What you measure decides what you can know
+
+In that example the rate law never changed. The **output map** h did. It is easy to treat h as a formality, but it is a design choice, and it often settles the structural question. It comes in roughly three kinds:
+
+- **Selection.** Some of the states are measured directly.
+- **A weighted combination.** The instrument reports a sum, such as a lumped total or the absorbance of a mixture. This is still linear in the states, but it carries coefficients.
+- **A nonlinear function with its own parameters.** A detector with a calibration curve is the typical case.
+
+The second and third kinds need the most care, because h can bring unknown parameters of its own, and they can lump with the ones in f.
+
+Absorbance shows how. Suppose a single absorbing species decays with first-order rate constant k, and you follow it at one wavelength:
+
+y(t) = ε·C<sub>A0</sub>·exp(−kt)
+
+(with the path length absorbed into ε). Double ε, halve C<sub>A0</sub>, and the curve is unchanged. The rate constant k is identifiable, and so is the product ε·C<sub>A0</sub>, but ε and C<sub>A0</sub> are not identifiable separately. The rate law is innocent. The problem sits entirely in the output map, and it goes away if either quantity is known independently.
+
+By contrast, an **invertible transformation** of the output changes nothing structurally. If the initial concentration is known, conversion and concentration carry the same information, and swapping one for the other cannot rescue a parameter. What counts is how many independent functions of the state you observe, not how you label them. (A transformation does change the error structure, so it can still matter for the practical question.)
+
+## Structural and Practical Identifiability: Side by Side
+
+| | Structural | Practical |
+|---|---|---|
+| **Property of** | the model f, the output map h, and which inputs can be varied | all of that, plus the input levels actually run, the sampling times, the noise, and the parameter values themselves |
+| **Question** | Do different parameter values always give different predictions? | Does *this* dataset bound the parameters? |
+| **Answered** | algebraically, with no data | from a fit, or a simulated one |
+| **Diagnostics** | differential algebra, Taylor coefficients, rank of the sensitivity matrix in exact arithmetic | covariance matrix, condition number, profile likelihood |
+| **Failure looks like** | different parameter values with exactly the same predictions | a direction that is flat to within the noise, so an interval is open on one side or both |
+| **Fix** | estimate the identifiable combination, simplify the model, or measure or vary something else | reparameterize to decorrelate, or change the design |
+
+Reparameterizing appears in both columns, but it is a different operation in each. On the structural side the parameter count **drops**: you report k₁ + k₂, because that is all the experiment contains. On the practical side the count is **unchanged**: the same model is written in coordinates that the data resolve more cleanly.
+
+## Arrhenius has both problems
+
+The Arrhenius equation, k(T) = A·exp(−Ea/RT), can fail either way. At a *single* temperature it is structurally non-identifiable: k is one number, and infinitely many (A, Ea) pairs produce it. At two or more temperatures it is identifiable, because ln k is linear in (ln A, Ea) with distinct values of 1/T.
+
+The notorious correlation between A and Ea is a different failure. It persists with several temperatures, where the structural question is already settled, and it is purely practical. The practical half of this story is worked out in [Arrhenius Reparameterization](/kinetics/arrhenius-reparameterization).
+
+Note that temperature is not a parameter here. It is an input and is not estimated. That is why “which inputs can be varied” belongs in the structural column. The same equation passes or fails depending on whether the experiment is allowed a second temperature.
+
+## The vocabulary in pharmacokinetics
+
+Identifiability is standard vocabulary in pharmacokinetics. The structural identifiability of compartment models has been studied there for decades, from [oral “first-pass” models](https://doi.org/10.1007/BF01062342) (Venot et al., 1987) to [a later review of the fundamentals](https://doi.org/10.1517/17425250902773426) (Yates et al., 2009). On the practical half, writing about models of drugs that bind tightly to their targets, [Stein (2017, preprint)](https://doi.org/10.1101/123240) observes that “practical identifiability is not regularly assessed” and that fits can be misinterpreted as a result.
+
+## Takeaway
+
+Structural identifiability asks whether the parameters could be recovered from a perfect curve. Practical identifiability asks whether they are recovered from yours. More data can help with the second and can never help with the first. For that, you have to measure something else, vary something else, or claim less.
+
+You may already be working on the second question under another name. Everyone who centers an Arrhenius fit at a reference temperature is performing a practical identifiability repair: same model, same data, same number of parameters, but coordinates the data can actually pin down.
+
+---
+
+[Get in touch](/contact) if you have feedback or would like to discuss any of this.
+
+**Related:** [Arrhenius Reparameterization: Same Data, Better-Posed Parameters](/kinetics/arrhenius-reparameterization), the practical side worked through in full for one model, with the Jacobian, the condition number and the confidence regions.

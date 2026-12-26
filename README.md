@@ -45,8 +45,9 @@ arjun-me-project/
 | Statistics, Math & Wolfram: Alpha-Pinene Estimation | Ready |
 | Music (Spotify links + "now" text) | Ready |
 | SDL / Automation / Sensors | Partial; waiting on the paper |
-| Kinetics & PK (`/kinetics`): Arrhenius Reparameterization | Ready. Light and dark figures exported from `content/kinetics/ArrheniusJacobianEigen_themed.wl` (`wolframscript -file ... light|dark`) |
-| Kinetics & PK: pharmacokinetics content | Not started |
+| Kinetics (`/kinetics`): Arrhenius Reparameterization | Ready. Light and dark figures exported from `content/kinetics/ArrheniusJacobianEigen_themed.wl` (`wolframscript -file ... light|dark`) |
+| Kinetics: Structural and Practical Identifiability | Drafted 2026-12-25; awaiting review before deploy. Cross-listed on `/statistics` |
+| Kinetics: pharmacokinetics content | Not started (the Home page's Pharmacokinetics entry links to `/kinetics`) |
 | Protein Folding & Design | Robert's blog plus my own commentary (no "coming soon") |
 | Community blurbs (BIP Forum, The Lens, Varinia's course) | Not started |
 | Publications / Patents | Live as two pages, `/publications` (papers) and `/patents` (grants). Patent counts (29 families, 115 individual grants, grants-issued basis) tracked in `content/publications_patents/granted_patents_register.md` + `granted_patents.csv`; PLSA Mode 3 refreshes land in the same folder (first run 2026-12-17) |
@@ -80,6 +81,7 @@ This is a snapshot comparison made when a session runs, not a live sync. JSA's o
 
 One line per meaningful change. Mirror each entry in the hub README's changelog.
 
+- 2026-12-25: Kinetics: second article drafted, "Structural and Practical Identifiability" (`/kinetics/structural-and-practical-identifiability`), cross-listed on `/statistics` with an "In Kinetics" note and cross-linked with the Arrhenius article. Home: "Pharmacokinetics" now links to `/kinetics` (replaces the rule that held the link until a PK project was finished). Awaiting Arjun's review; not deployed.
 - 2026-12-20: Publications: visible "Publications" heading restored (matches Patents); under it, "Click a topic in the Venn diagram" (only the circles and the center are clickable) in nav-tab monospace and the main text color, pulsing three times after load (off with reduced motion).
 - 2026-12-20: Publications: "Click a topic in the Venn diagram" (only the circles and the center are clickable) is shown in place of the redundant "Publications" heading, in the same h1 style, no animation. "Publications" stays the h1, visually hidden, for screen readers and search engines.
 - 2026-12-20: Publications: "Click a topic in the Venn diagram" now replaces the redundant "Publications" heading as the page's h1, in the normal heading style (the tab title and nav still say Publications); the pulse animation is gone.

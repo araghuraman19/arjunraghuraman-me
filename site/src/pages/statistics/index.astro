@@ -1,10 +1,19 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 
 const caseStudies = (await getCollection("caseStudies")).sort(
   (a, b) => a.data.order - b.data.order
 );
+
+// Statistics articles that live in another section, cross-listed here.
+const crossListed = [
+  {
+    entry: await getEntry("kinetics", "structural-and-practical-identifiability"),
+    href: "/kinetics/structural-and-practical-identifiability",
+    section: "Kinetics",
+  },
+];
 ---
 
 <BaseLayout title="Statistics, Math & Wolfram">
@@ -23,6 +32,15 @@ const caseStudies = (await getCollection("caseStudies")).sort(
           <li>
             <a href={`/statistics/${entry.id}`}>{entry.data.title}</a>
             {entry.data.tagline && <p>{entry.data.tagline}</p>}
+          </li>
+        ))
+      }
+      {
+        crossListed.map(({ entry, href, section }) => (
+          <li>
+            <a href={href}>{entry.data.title}</a>
+            {entry.data.tagline && <p>{entry.data.tagline}</p>}
+            <p class="case-study-list__where">In {section}</p>
           </li>
         ))
       }
@@ -50,5 +68,10 @@ const caseStudies = (await getCollection("caseStudies")).sort(
   .case-study-list p {
     margin-top: 0.25rem;
     color: var(--color-text-muted);
+  }
+
+  .case-study-list__where {
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
   }
 </style>
